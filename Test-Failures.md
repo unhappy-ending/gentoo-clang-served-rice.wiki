@@ -1,4 +1,5 @@
 ## Test failures from USE flag settings:
+* `dev-libs/gmp` test phase fails with USE="cxx"
 * `dev-libs/libpcre2` test phase fails with USE="jit"
 
 ## Test failures from missing dependencies:
