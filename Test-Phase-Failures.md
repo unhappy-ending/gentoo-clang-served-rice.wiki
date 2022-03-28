@@ -1,6 +1,7 @@
 ## Test failures from USE flag settings:
 * `dev-libs/gmp` test phase fails with USE="cxx"
 * `dev-libs/libpcre2` test phase fails with USE="jit"
+* `dev-python/six` test phase fails with dev-lang/python[-gdbm]
 
 ## Test failures from missing dependencies:
 * `app-text/htmltidy` test phase requires dev-ruby/thor
