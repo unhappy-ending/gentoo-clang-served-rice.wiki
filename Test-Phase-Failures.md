@@ -10,4 +10,5 @@
 * `dev-python/pycurl` test phase requires dev-python/bottle
 * `dev-python/pygobject` test phase requires dev-python/pycairo
 * `dev-ruby/mini_portile` test phase requires dev-ruby/thor
+* `sys-fs/fuse` test phase requires app-misc/hello
 * `sys-devel/elftoolchain` test phase requires sys-apps/groff
