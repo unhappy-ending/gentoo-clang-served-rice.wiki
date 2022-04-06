@@ -6,19 +6,19 @@ behavior that can potentially allow attackers to subvert the program’s
 control flow. This causes a slight performance overhead and increases code
 size.
 
-
+# -fdata-sections
 
 Create sections for data and allow the linker to mark sections as not needed.
 Code marked as unnecessary data can be removed with Wl,--gc-sections which
 can drastically reduce code size.
 
-CFLAGS="${CFLAGS} -fdata-sections"
+# -fdirect-access-external-data
 
 Use direct access relocations instead of GOT to reference external data
 symbols. This is similar behavior to static code. Gentoo compiles shared code
 by default so we want to bypass GOT/PLT as much as possible.
 
-CFLAGS="${CFLAGS} -fdirect-access-external-data"
+
 
 Break C standards in favor of ricing. It allows the compiler to take math
 shortcuts at the expense of accuracy, allowing code to execute less
