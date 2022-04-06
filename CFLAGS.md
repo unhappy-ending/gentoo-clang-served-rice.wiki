@@ -18,7 +18,7 @@ Use direct access relocations instead of GOT to reference external data
 symbols. This is similar behavior to static code. Gentoo compiles shared code
 by default so we want to bypass GOT/PLT as much as possible.
 
-
+# -ffast-math
 
 Break C standards in favor of ricing. It allows the compiler to take math
 shortcuts at the expense of accuracy, allowing code to execute less
@@ -28,11 +28,11 @@ require accurate math.
 -Ofast implies -O3 -ffast-math, but you get more flexibility by using
 -ffast-math since you can define it with any optimization level.
 
-CFLAGS="${CFLAGS} -ffast-math"
+# -fforce-emit-vtables
 
 Emit more virtual tables to improve devirtualization.
 
-CFLAGS="${CFLAGS} -fforce-emit-vtables"
+# -ffp-contract=fast
 
 Form fused floating-point operations. Clang's default is set to on for most
 code, fast for CUDA code, and fast-honor-pragmas for HIP code. This changes
@@ -41,13 +41,13 @@ Clang's -ffp-contract behavior to fast which is the default behavior in GCC.
 This option is turned on with -ffast-math, but having it always enabled will
 allow it to be used when -ffast-math can't be used..
 
-CFLAGS="${CFLAGS} -ffp-contract=fast"
+# -ffunction-sections
 
 Creates sections for fuctions and allow the linker to mark sections as not
 needed. Code marked as unnecessary functions can be removed with
 -Wl,--gc-sections which can drastically reduce code size.
 
-CFLAGS="${CFLAGS} -ffunction-sections"
+# -flto
 
 Optimize code at link-time rather than compile time. The benefit is the
 compiler can see everything at once and then make the best optimizations for
@@ -69,7 +69,7 @@ compilation, choose full for the extra visibility.
 In order to take full advantage of devirtualization, it's recommended to use
 link-time optimization.
 
-CFLAGS="${CFLAGS} -flto"
+
 
 Variables without initializers won't have common linkage. Common linkage
 implies a speed and size penalty, and is currently deprecated. It's harmless
