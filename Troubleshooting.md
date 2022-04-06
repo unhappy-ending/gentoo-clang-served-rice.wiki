@@ -6,7 +6,7 @@
 ## Failures from missing dependencies
 * `sys-devel/elftoolchain` compile phase requires sys-apps/groff
 
-# Test failures
+# Test phase failures
 
 ## Failures from USE flag settings
 * `app-crypt/gcr` test phase fails with app-cypt/gnupg[-bzip2] 
