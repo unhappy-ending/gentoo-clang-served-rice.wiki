@@ -84,9 +84,62 @@ Enable whole-program vtable optimizations for classes with hidden LTO visibility
 
 ## -U_FORTIFY_SOURCE
 
-FORTIFY_SOURCE provides light weight compile and runtime protection to some memory and string functions. It's supposed to have little to no runtime
-overhead and can be enabled for all applications and libraries in an OS. -D_FORTIFY_SOURCE is the default option. If you don't want the overhead use this flag at the cost of some security.
+`FORTIFY_SOURCE` provides light weight compile and runtime protection to some memory and string functions. It's supposed to have little to no runtime overhead and can be enabled for all applications and libraries in an OS. `-D_FORTIFY_SOURCE` is the default option. If the extra overhead is undesirable use this flag at the cost of some security.
 
 # CXXFLAGS
 
+## -fvisibility-inlines-hidden
+
+Make inlines hidden during compile time. When paired with `-flto` and `-Wl,--lto-whole-program-visibility`, hidden inlines become visible during link-time for better optimization.
+
 # LDFLAGS
+
+## -Wl,-Bsymbolic-functions
+
+Bind default visibility defined symbols (or functions) locally for shared
+code. Use -Wl,-Bsymbolic-functions when this causes issues.
+
+## -Wl,-O2
+
+Use zlib to compress the final code output. There are 2 useful levels: level
+1 and level 2. Level 0 obviously disables size optimization. Level 1 is
+fastest compression and level 2 is high compression equal to zlib level 6.
+
+## -Wl,-z,now
+
+Changes the default linker behavior from lazy to eager binding. This makes
+the code resolve all symbols at load.
+
+## -Wl,-z,relro
+
+Force relocation read-only. Define it here in case some builds try to
+override it.
+
+## -Wl,--as-needed
+
+Sets DT_NEEDED for shared libraries. If libraries aren't needed during
+link-time, the linker skips them saving code size and unnecessary executions.
+
+## -Wl,--gc-sections
+
+Collect garbage during link-time, removing unused symbols that can bloat the
+code. This helps keep code size smaller and more memory efficient.
+
+## -Wl,--icf=all
+
+Fold identical code during link-time. This helps keep code size smaller and
+memory efficient. There are three levels: none, safe, and all. If all causes
+failures, try safe, and then try disabling the flag.
+
+## -Wl,--lto-O3
+
+Sets the linker optimization pipeline level during link-time. There are 4
+levels: level 0, level 1, level 2, and level 3. Level 3 is the maximum level,
+you can't rice beyond it. This option adds more passes and makes some passes
+more aggressive.
+
+## -Wl,--lto-whole-program-visibility
+
+Exposes all code that was marked hidden while compiling during link-time.
+With whole program visibility, Clang can make more efficient optimizations
+during the link phase because it has full access to the code.
