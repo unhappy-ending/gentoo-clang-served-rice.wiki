@@ -1,4 +1,4 @@
-## -fcf-protection=none
+# -fcf-protection=none
 
 Disable code flow integrity protection. CFI is a set of features which are
 designed to abort the program upon detecting certain forms of undefined
