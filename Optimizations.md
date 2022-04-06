@@ -12,7 +12,7 @@ Create sections for data and allow the linker to mark sections as not needed. Co
 
 ### -fdirect-access-external-data
 
-**WARNING: Clang specfic flag!**
+**WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Use direct access relocations instead of GOT to reference external data symbols. This is similar behavior to static code. Gentoo compiles shared PIC/PIE code by default. This flag helps minimize GOT/PLT context switching as much as possible.
 
@@ -24,7 +24,7 @@ Yes, `-Ofast` implies `-O3 -ffast-math`, but you get more flexibility by using `
 
 ### -fforce-emit-vtables
 
-**WARNING: Clang specfic flag!**
+**WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Emit more virtual tables to improve devirtualization.
 
@@ -68,19 +68,19 @@ Stack smashing protection helps the compiler detect stack buffer overflows. The 
 
 ### -fstrict-vtable-pointers
 
-**WARNING: Clang specfic flag!**
+**WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Optimizes based on the strict rules for overwriting polymorphic C++ and other object oriented languages.
 
 ### -fveclib=libmvec
 
-**WARNING: Clang specfic flag!**
+**WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Use the auto-vectorization features of glibc's vector math library, libmvec. If you aren't using glibc, then remove the flag.
 
 ### -fvirtual-function-elimination
 
-**WARNING: Clang specfic flag!**
+**WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Remove dead virtual functions from vtables so that CGProfile metadata gets cleaned up correctly. It can only be used with full LTO because it needs to see every call to llvm.type.checked.load in the linkage unit, which ThinLTO doesn't support currently.
 
@@ -88,7 +88,7 @@ Remove dead virtual functions from vtables so that CGProfile metadata gets clean
 
 ### -fwhole-program-vtables
 
-**WARNING: Clang specfic flag!**
+**WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Enable whole-program vtable optimizations for classes with hidden LTO visibility. 
 
@@ -114,6 +114,8 @@ Bind default visibility defined symbols (or functions) locally for shared code. 
 
 ### -Wl,-O2
 
+**WARNING: LLD specfic flag! Don't use it with BFD!**
+
 Use zlib to compress the final code output. There are 2 useful levels: level 1 and level 2. Level 0 obviously disables size optimization. Level 1 is fastest compression and level 2 is high compression equal to zlib level 6.
 
 ### -Wl,-z,now
@@ -134,12 +136,18 @@ Collect garbage during link-time, removing unused symbols that can bloat the cod
 
 ### -Wl,--icf=all
 
+**WARNING: LLD specfic flag! Don't use it with BFD!**
+
 Fold identical code during link-time. This helps keep code size smaller and memory efficient. There are three levels: none, safe, and all. If all causes failures, try safe, and then try disabling the flag.
 
 ### -Wl,--lto-O3
 
+**WARNING: LLD specfic flag! Don't use it with BFD!**
+
 Sets the linker optimization pipeline level during link-time. There are 4 levels: level 0, level 1, level 2, and level 3. Level 3 is the maximum level, you can't rice beyond it. This option adds more passes and makes some passes more aggressive.
 
 ### -Wl,--lto-whole-program-visibility
+
+**WARNING: LLD specfic flag! Don't use it with BFD!**
 
 Exposes all code that was marked hidden while compiling during link-time. With whole program visibility, Clang can make more efficient optimizations during the link phase because it has full access to the code. 
