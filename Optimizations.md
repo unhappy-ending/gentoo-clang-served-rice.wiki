@@ -10,7 +10,7 @@ Disable code flow integrity protection. CFI is a set of features which are desig
 
 Create sections for data and allow the linker to mark sections as not needed. Code marked as unnecessary data can be removed with `-Wl,--gc-sections` which can drastically reduce code size.
 
-### -fdirect-access-external-data
+### -fdirect-access-external-data \**
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
 
@@ -22,7 +22,7 @@ Break C standards in favor of ricing. It allows the compiler to use math shortcu
 
 Yes, `-Ofast` implies `-O3 -ffast-math`, but you get more flexibility by using `-ffast-math` since you can define it with any optimization level, such as `-O2`.
 
-### -fforce-emit-vtables
+### -fforce-emit-vtables \**
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
 
@@ -66,19 +66,19 @@ For shared code ELF allows interposing of symbols by the dynamic linker. This me
 
 Stack smashing protection helps the compiler detect stack buffer overflows. The extra checks cause extra overhead so off with their heads.
 
-### -fstrict-vtable-pointers
+### -fstrict-vtable-pointers \**
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Optimizes based on the strict rules for overwriting polymorphic C++ and other object oriented languages.
 
-### -fveclib=libmvec
+### -fveclib=libmvec \**
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Use the auto-vectorization features of glibc's vector math library, libmvec. If you aren't using glibc, then remove the flag.
 
-### -fvirtual-function-elimination
+### -fvirtual-function-elimination \**
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
 
@@ -86,7 +86,7 @@ Remove dead virtual functions from vtables so that CGProfile metadata gets clean
 
 **This requires### `-fwhole-program-vtables` to function, which also requires `-flto`.**
 
-### -fwhole-program-vtables
+### -fwhole-program-vtables \**
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
 
@@ -112,7 +112,7 @@ Make inlines hidden during compile time. When paired with `-flto` and `-Wl,--lto
 
 Bind default visibility defined symbols (or functions) locally for shared code. Use### -Wl,-Bsymbolic-functions when this causes issues.
 
-### -Wl,-O2
+### -Wl,-O2 \**
 
 **WARNING: LLD specfic flag! Don't use it with BFD!**
 
@@ -134,19 +134,19 @@ Sets DT_NEEDED for shared libraries. If libraries aren't needed during link-time
 
 Collect garbage during link-time, removing unused symbols that can bloat the code. This helps keep code size smaller and more memory efficient.
 
-### -Wl,--icf=all
+### -Wl,--icf=all \**
 
 **WARNING: LLD specfic flag! Don't use it with BFD!**
 
 Fold identical code during link-time. This helps keep code size smaller and memory efficient. There are three levels: none, safe, and all. If all causes failures, try safe, and then try disabling the flag.
 
-### -Wl,--lto-O3
+### -Wl,--lto-O3 \**
 
 **WARNING: LLD specfic flag! Don't use it with BFD!**
 
 Sets the linker optimization pipeline level during link-time. There are 4 levels: level 0, level 1, level 2, and level 3. Level 3 is the maximum level, you can't rice beyond it. This option adds more passes and makes some passes more aggressive.
 
-### -Wl,--lto-whole-program-visibility
+### -Wl,--lto-whole-program-visibility \**
 
 **WARNING: LLD specfic flag! Don't use it with BFD!**
 
