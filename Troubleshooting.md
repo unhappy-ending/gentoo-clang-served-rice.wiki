@@ -1,21 +1,21 @@
 # Compile phase failures
 
-## Failures from USE flag settings:
+## Failures from USE flag settings
 * `sys-devel/bc` compile phase fails with USE="libedit"
 
-## Failures from missing dependencies:
+## Failures from missing dependencies
 * `sys-devel/elftoolchain` compile phase requires sys-apps/groff
 
 # Test failures
 
-## Failures from USE flag settings:
+## Failures from USE flag settings
 * `app-crypt/gcr` test phase fails with app-cypt/gnupg[-bzip2] 
 * `dev-libs/gmp` test phase fails with USE="cxx"
 * `dev-libs/libpcre2` test phase fails with USE="jit"
 * `dev-python/six` test phase fails with dev-lang/python[-gdbm]
 * `dev-vcs/git` test phase fails with USE="-iconv"
 
-## Failures from missing dependencies:
+## Failures from missing dependencies
 * `app-text/htmltidy` test phase requires dev-ruby/thor
 * `dev-python/pillow` test phase requires sys-libs/zlib
 * `dev-python/pycurl` test phase requires dev-python/bottle
