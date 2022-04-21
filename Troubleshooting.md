@@ -14,6 +14,7 @@
 * `dev-libs/libpcre2` test phase fails with USE="jit"
 * `dev-python/six` test phase fails with dev-lang/python[-gdbm]
 * `dev-vcs/git` test phase fails with USE="-iconv"
+* `net-misc/wget` test phase fails with USE="-ipv6"
 
 ## Failures from missing dependencies
 * `app-text/htmltidy` test phase requires dev-ruby/thor
