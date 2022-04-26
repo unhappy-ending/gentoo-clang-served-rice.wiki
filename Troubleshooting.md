@@ -1,3 +1,8 @@
+# Configure phase failures
+
+## Failures from USE flag settings
+* `kde-frameworks/kio` configure phase fails with USE="-X"
+
 # Compile phase failures
 
 ## Failures from USE flag settings
