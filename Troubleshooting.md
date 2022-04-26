@@ -1,6 +1,7 @@
 # Configure phase failures
 
 ## Failures from USE flag settings
+* `kde-apps/kio-extras` configure phase fails with USE="-X"
 * `kde-frameworks/kinit` configure phase fails with USE="-X"
 * `kde-frameworks/kio` configure phase fails with USE="-X"
 * `kde-plasma/libksysguard` configure phase fails with USE="-X"
