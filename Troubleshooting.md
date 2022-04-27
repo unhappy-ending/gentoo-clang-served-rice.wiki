@@ -5,6 +5,7 @@
 * `kde-frameworks/kinit` configure phase fails with USE="-X"
 * `kde-frameworks/kio` configure phase fails with USE="-X"
 * `kde-plasma/libksysguard` configure phase fails with USE="-X"
+* `kde-plasma/plasma-pa` configure phase fails with media-sound/pulseaudio[-glib]
 
 # Compile phase failures
 
