@@ -20,6 +20,7 @@
 * `app-crypt/gcr` test phase fails with app-cypt/gnupg[-bzip2] 
 * `dev-libs/gmp` test phase fails with USE="cxx"
 * `dev-libs/libpcre2` test phase fails with USE="jit"
+* `dev-libs/openssl` test phase fails with USE="-weak-ssl-ciphers"
 * `dev-python/six` test phase fails with dev-lang/python[-gdbm]
 * `dev-vcs/git` test phase fails with USE="-iconv"
 * `net-misc/wget` test phase fails with USE="-ipv6"
