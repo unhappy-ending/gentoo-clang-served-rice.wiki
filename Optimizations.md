@@ -66,12 +66,6 @@ For shared code ELF allows interposing of symbols by the dynamic linker. This me
 
 Stack smashing protection helps the compiler detect stack buffer overflows. The extra checks cause extra overhead so off with their heads.
 
-### -fstrict-vtable-pointers
-
-**WARNING: Clang specfic flag! Don't use it with GCC!**
-
-Optimizes based on the strict rules for overwriting polymorphic C++ and other object oriented languages.
-
 ### -fveclib=libmvec
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
@@ -93,6 +87,12 @@ Enable whole-program vtable optimizations for classes with hidden LTO visibility
 `FORTIFY_SOURCE` provides light weight compile and runtime protection to some memory and string functions. It's supposed to have little to no runtime overhead and can be enabled for all applications and libraries in an OS. `-D_FORTIFY_SOURCE` is the default option. If the extra overhead is undesirable use this flag at the cost of some security.
 
 # CXXFLAGS
+
+### -fstrict-vtable-pointers
+
+**WARNING: Clang specfic flag! Don't use it with GCC!**
+
+Optimizes based on the strict rules for overwriting polymorphic C++ and other object oriented languages.
 
 ### -fvirtual-function-elimination
 
