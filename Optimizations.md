@@ -78,14 +78,6 @@ Optimizes based on the strict rules for overwriting polymorphic C++ and other ob
 
 Use the auto-vectorization features of glibc's vector math library, libmvec. If you aren't using glibc, then remove the flag.
 
-### -fvirtual-function-elimination
-
-**WARNING: Clang specfic flag! Don't use it with GCC!**
-
-Remove dead virtual functions from vtables so that CGProfile metadata gets cleaned up correctly. It can only be used with full LTO because it needs to see every call to llvm.type.checked.load in the linkage unit, which ThinLTO doesn't support currently.
-
-**This requires### `-fwhole-program-vtables` to function, which also requires `-flto`.**
-
 ### -fwhole-program-vtables
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
@@ -101,6 +93,15 @@ Enable whole-program vtable optimizations for classes with hidden LTO visibility
 `FORTIFY_SOURCE` provides light weight compile and runtime protection to some memory and string functions. It's supposed to have little to no runtime overhead and can be enabled for all applications and libraries in an OS. `-D_FORTIFY_SOURCE` is the default option. If the extra overhead is undesirable use this flag at the cost of some security.
 
 # CXXFLAGS
+
+### -fvirtual-function-elimination
+
+**WARNING: Clang specfic flag! Don't use it with GCC!**
+**WARNING: Do not set this flag in your CFLAGS! Using virtual function elimination from C code will cause segmentation faults because there aren't virtual functions in C, only C++!
+
+Remove dead virtual functions from vtables so that CGProfile metadata gets cleaned up correctly. It can only be used with full LTO because it needs to see every call to llvm.type.checked.load in the linkage unit, which ThinLTO doesn't support currently.
+
+**This requires### `-fwhole-program-vtables` to function, which also requires `-flto`.**
 
 ### -fvisibility-inlines-hidden
 
