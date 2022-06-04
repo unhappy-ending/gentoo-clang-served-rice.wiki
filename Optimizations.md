@@ -112,7 +112,7 @@ Make inlines hidden during compile time. When paired with `-flto` and `-Wl,--lto
 
 ### -Wl,-Bsymbolic-functions
 
-Bind default visibility defined symbols (or functions) locally for shared code. Use### -Wl,-Bsymbolic-functions when this causes issues.
+Bind default visibility defined symbols (or functions) locally for shared code. Use '-Wl,-Bsymbolic-non-weak-functions' when this causes issues.
 
 ### -Wl,-O2
 
