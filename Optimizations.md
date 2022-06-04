@@ -98,7 +98,7 @@ Optimizes based on the strict rules for overwriting polymorphic C++ and other ob
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
 
-**WARNING: Do not set this flag in your CFLAGS! Using virtual function elimination from C code will cause segmentation faults because there aren't virtual functions in C, only C++!**
+**WARNING: Do not set this flag in your CFLAGS! Using this flag during C compilation will cause segmentation faults because there aren't virtual functions in C.**
 
 Remove dead virtual functions from vtables so that CGProfile metadata gets cleaned up correctly. It can only be used with full LTO because it needs to see every call to llvm.type.checked.load in the linkage unit, which ThinLTO doesn't support currently.
 
