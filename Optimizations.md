@@ -102,7 +102,7 @@ Optimizes based on the strict rules for overwriting polymorphic C++ and other ob
 
 Remove dead virtual functions from vtables so that CGProfile metadata gets cleaned up correctly. It can only be used with full LTO because it needs to see every call to llvm.type.checked.load in the linkage unit, which ThinLTO doesn't support currently.
 
-**This requires### `-fwhole-program-vtables` to function, which also requires `-flto`.**
+**This requires `-fwhole-program-vtables` to function, which also requires `-flto`.**
 
 ### -fvisibility-inlines-hidden
 
