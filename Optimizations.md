@@ -72,6 +72,14 @@ Stack smashing protection helps the compiler detect stack buffer overflows. The 
 
 Use the auto-vectorization features of glibc's vector math library, libmvec. If you aren't using glibc, then remove the flag.
 
+### -fvirtual-function-elimination
+
+**WARNING: Clang specfic flag! Don't use it with GCC!**
+
+Remove dead virtual functions from vtables so that CGProfile metadata gets cleaned up correctly. It can only be used with full LTO because it needs to see every call to llvm.type.checked.load in the linkage unit, which ThinLTO doesn't support currently.
+
+**This requires `-fwhole-program-vtables` to function, which also requires `-flto`.**
+
 ### -fwhole-program-vtables
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
@@ -93,14 +101,6 @@ Enable whole-program vtable optimizations for classes with hidden LTO visibility
 **WARNING: Clang specfic flag! Don't use it with GCC!**
 
 Optimizes based on the strict rules for overwriting polymorphic C++ and other object oriented languages.
-
-### -fvirtual-function-elimination
-
-**WARNING: Clang specfic flag! Don't use it with GCC!**
-
-Remove dead virtual functions from vtables so that CGProfile metadata gets cleaned up correctly. It can only be used with full LTO because it needs to see every call to llvm.type.checked.load in the linkage unit, which ThinLTO doesn't support currently.
-
-**This requires `-fwhole-program-vtables` to function, which also requires `-flto`.**
 
 ### -fvisibility-inlines-hidden
 
@@ -145,9 +145,3 @@ Fold identical code during link-time. This helps keep code size smaller and memo
 **WARNING: LLD specfic flag! Don't use it with BFD!**
 
 Sets the linker optimization pipeline level during link-time. There are 4 levels: level 0, level 1, level 2, and level 3. Level 3 is the maximum level, you can't rice beyond it. This option adds more passes and makes some passes more aggressive.
-
-### -Wl,--lto-whole-program-visibility
-
-**WARNING: LLD specfic flag! Don't use it with BFD!**
-
-Exposes all code that was marked hidden while compiling during link-time. With whole program visibility, Clang can make more efficient optimizations during the link phase because it has full access to the code. 
