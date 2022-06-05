@@ -104,7 +104,7 @@ Optimizes based on the strict rules for overwriting polymorphic C++ and other ob
 
 ### -fvisibility-inlines-hidden
 
-Make inlines hidden during compile time. When paired with `-flto` and `-Wl,--lto-whole-program-visibility`, hidden inlines become visible during link-time for better optimization.
+Make inlines hidden during compile time. When paired with `-flto` hidden inlines become visible during link-time for better optimization.
 
 # LDFLAGS
 
