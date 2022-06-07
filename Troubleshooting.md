@@ -34,3 +34,4 @@
 * `dev-ruby/mini_portile` test phase requires dev-ruby/thor
 * `sys-fs/fuse` test phase requires app-misc/hello
 * `sys-devel/elftoolchain` test phase requires sys-apps/groff
+* `sys-libs/libblockdev` test phase requires app-admin/sudo
