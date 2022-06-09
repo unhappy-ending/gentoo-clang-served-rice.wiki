@@ -9,6 +9,9 @@
 
 # Compile phase failures
 
+## Failures from CFLAGS, CXXFLAGS, or LDFLAGS settings
+* `app-text/ghostscript-gpl -flto hangs the compile process
+
 ## Failures from USE flag settings
 * `sys-devel/bc` compile phase fails with USE="libedit"
 
@@ -45,3 +48,4 @@
 * `app-crypt/libsecret`
 * `app-portage/gemato`
 * `app-shells/fish`
+* `app-text/docbook-xsl-stylesheets`
