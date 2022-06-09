@@ -30,7 +30,7 @@ Emit more virtual tables to improve devirtualization.
 
 ### -ffp-contract=fast
 
-Form fused floating-point operations. Clang's default is set to on for most code, fast for CUDA code, and fast-honor-pragmas for HIP code. This changes Clang's -ffp-contract behavior to fast which is the default behavior in GCC. This option is turned on with `-ffast-math`, but having it always enabled will allow it to be used when -ffast-math causes failures.
+Form fused floating-point operations. Clang's default is set to on for most code, fast for CUDA code, and fast-honor-pragmas for HIP code. This changes Clang's `-ffp-contract` behavior to fast which is the default behavior in GCC. This option is turned on with `-ffast-math`, but having it always enabled will allow it to be used when `-ffast-math` causes failures.
 
 ### -ffunction-sections
 
