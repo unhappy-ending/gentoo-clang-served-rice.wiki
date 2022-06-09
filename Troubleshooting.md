@@ -43,3 +43,5 @@
 * `app-arch/gzip`
 * `app-crypt/gcr`
 * `app-crypt/libsecret`
+* `app-portage/gemato`
+* `app-shells/fish`
