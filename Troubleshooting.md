@@ -35,3 +35,9 @@
 * `sys-fs/fuse` test phase requires app-misc/hello
 * `sys-devel/elftoolchain` test phase requires sys-apps/groff
 * `sys-libs/libblockdev` test phase requires app-admin/sudo
+
+# Packages failing tests
+## Related to Clang
+
+## Not related to Clang
+* `app-arch/gzip`
