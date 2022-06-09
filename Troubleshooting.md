@@ -37,7 +37,13 @@
 * `sys-libs/libblockdev` test phase requires app-admin/sudo
 
 # Packages failing tests
-## Related to Clang
+
+## Less with Clang
+
+## More with Clang
+* `dev-libs/elfutils`
+
+## Only with Clang
 
 ## Not related to Clang
 * `app-arch/gzip`
