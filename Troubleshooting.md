@@ -41,3 +41,5 @@
 
 ## Not related to Clang
 * `app-arch/gzip`
+* `app-crypt/gcr`
+* `app-crypt/libsecret`
