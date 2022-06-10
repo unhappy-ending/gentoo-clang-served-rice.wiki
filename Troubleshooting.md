@@ -53,3 +53,5 @@
 * `app-portage/gemato`
 * `app-shells/fish`
 * `app-text/docbook-xsl-stylesheets`
+* `dev-cpp/gtest`
+* `dev-cpp/tbb`
