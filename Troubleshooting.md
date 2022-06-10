@@ -39,6 +39,7 @@
 # Packages failing tests
 
 ## Less with Clang
+* `dev-cpp/tbb`
 
 ## More with Clang
 * `dev-libs/elfutils`
