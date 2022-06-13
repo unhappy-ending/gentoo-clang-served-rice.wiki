@@ -40,21 +40,22 @@
 # Packages failing tests
 
 ## Less with Clang
-* `dev-cpp/tbb`
+* `dev-cpp/tbb` not reported
 
 ## More with Clang
-* `dev-libs/elfutils`
+* `dev-libs/elfutils` not reported
 
 ## Only with Clang
-* `dev-cpp/gtest`
-* `dev-libs/double-conversion`
-* `dev-libs/libfmt`
+* `dev-cpp/gtest` not reported
+* `dev-libs/double-conversion` not reported
+* `dev-libs/libfmt` not reported
 
 ## Unrelated to Clang
-* `app-arch/gzip`
-* `app-crypt/gcr`
-* `app-crypt/libsecret`
-* `app-portage/gemato`
-* `app-shells/fish`
-* `app-text/docbook-xsl-stylesheets`
-* `dev-cpp/tbb`
+* `app-arch/gzip` not reported
+* `app-crypt/gcr` not reported
+* `app-crypt/libsecret` not reported
+* `app-portage/gemato` not reported
+* `app-shells/fish` not reported
+* `app-text/docbook-xsl-stylesheets` not reported
+* `dev-cpp/tbb` not reported
+* `dev-libs/newt` not reported
