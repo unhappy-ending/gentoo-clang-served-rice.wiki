@@ -10,7 +10,7 @@
 # Compile phase failures
 
 ## Failures from USE flag settings
-* `sys-devel/bc` compile phase fails with `USE="libedit"`;  not reported
+* `sys-devel/bc` compile phase fails with `USE="libedit"`;  bug [830101](https://bugs.gentoo.org/830101)
 
 ## Failures from missing dependencies
 * `sys-devel/elftoolchain` compile phase requires `sys-apps/groff`;  not reported
@@ -18,7 +18,9 @@
 # Test phase failures
 
 ## Failures from USE flag settings
+* `app-crypt/p11-kit` test phase fails with USE="-libffi"; bug [691640](https://bugs.gentoo.org/691940)
 * `app-crypt/gcr` test phase fails with `app-cypt/gnupg[-bzip2]`;  not reported
+* `app-crypt/gnupg` test phase fails with `net-misc/openssh[-ssl]`; bug [833148](https://bugs.gentoo.org/833148)
 * `dev-libs/gmp` test phase fails with `USE="cxx"`;  not reported
 * `dev-libs/libpcre2` test phase fails with `USE="jit"`;  not reported
 * `dev-libs/openssl` test phase fails with `USE="-weak-ssl-ciphers"`;  not reported
@@ -27,7 +29,7 @@
 * `net-misc/wget` test phase fails with `USE="-ipv6"`;  not reported
 
 ## Failures from missing dependencies
-* `app-text/htmltidy` test phase requires `dev-ruby/thor`;  not reported
+* `app-text/htmltidy` test phase requires `dev-ruby/thor`;  bug [824534](https://bugs.gentoo.org/824534)
 * `dev-libs/gobject-introspection` test phase requires `dev-python/markdown`;  not reported
 * `dev-python/pillow` test phase requires `sys-libs/zlib`;  not reported
 * `dev-python/pycurl` test phase requires `dev-python/bottle`;  not reported
