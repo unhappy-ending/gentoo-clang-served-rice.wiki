@@ -29,7 +29,6 @@
 ## Failures from missing dependencies
 * `app-text/htmltidy` test phase requires `dev-ruby/thor`
 * `dev-libs/gobject-introspection` test phase requires `dev-python/markdown`
-* `dev-libs/libdbusmenu` test phase requires `dev-util/dbus-test-runner`
 * `dev-python/pillow` test phase requires `sys-libs/zlib`
 * `dev-python/pycurl` test phase requires `dev-python/bottle`
 * `dev-python/pygobject` test phase requires `dev-python/pycairo`
