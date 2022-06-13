@@ -1,41 +1,41 @@
 # Configure phase failures
 
 ## Failures from USE flag settings
-* `kde-apps/kio-extras` configure phase fails with `USE="-X"`
-* `kde-frameworks/kinit` configure phase fails with `USE="-X"`
-* `kde-frameworks/kio` configure phase fails with `USE="-X"`
-* `kde-plasma/libksysguard` configure phase fails with `USE="-X"`
-* `kde-plasma/plasma-pa` configure phase fails with `media-sound/pulseaudio[-glib]`
+* `kde-apps/kio-extras` configure phase fails with `USE="-X"`;  not reported
+* `kde-frameworks/kinit` configure phase fails with `USE="-X"`;  not reported
+* `kde-frameworks/kio` configure phase fails with `USE="-X"`;  not reported
+* `kde-plasma/libksysguard` configure phase fails with `USE="-X"`;  not reported
+* `kde-plasma/plasma-pa` configure phase fails with `media-sound/pulseaudio[-glib]`;  not reported
 
 # Compile phase failures
 
 ## Failures from USE flag settings
-* `sys-devel/bc` compile phase fails with `USE="libedit"`
+* `sys-devel/bc` compile phase fails with `USE="libedit"`;  not reported
 
 ## Failures from missing dependencies
-* `sys-devel/elftoolchain` compile phase requires `sys-apps/groff`
+* `sys-devel/elftoolchain` compile phase requires `sys-apps/groff`;  not reported
 
 # Test phase failures
 
 ## Failures from USE flag settings
-* `app-crypt/gcr` test phase fails with `app-cypt/gnupg[-bzip2] `
-* `dev-libs/gmp` test phase fails with `USE="cxx"`
-* `dev-libs/libpcre2` test phase fails with `USE="jit"`
-* `dev-libs/openssl` test phase fails with `USE="-weak-ssl-ciphers"`
-* `dev-python/six` test phase fails with `dev-lang/python[-gdbm]`
-* `dev-vcs/git` test phase fails with `USE="-iconv"`
-* `net-misc/wget` test phase fails with `USE="-ipv6"`
+* `app-crypt/gcr` test phase fails with `app-cypt/gnupg[-bzip2]`;  not reported
+* `dev-libs/gmp` test phase fails with `USE="cxx"`;  not reported
+* `dev-libs/libpcre2` test phase fails with `USE="jit"`;  not reported
+* `dev-libs/openssl` test phase fails with `USE="-weak-ssl-ciphers"`;  not reported
+* `dev-python/six` test phase fails with `dev-lang/python[-gdbm]`;  not reported
+* `dev-vcs/git` test phase fails with `USE="-iconv"`;  not reported
+* `net-misc/wget` test phase fails with `USE="-ipv6"`;  not reported
 
 ## Failures from missing dependencies
-* `app-text/htmltidy` test phase requires `dev-ruby/thor`
-* `dev-libs/gobject-introspection` test phase requires `dev-python/markdown`
-* `dev-python/pillow` test phase requires `sys-libs/zlib`
-* `dev-python/pycurl` test phase requires `dev-python/bottle`
-* `dev-python/pygobject` test phase requires `dev-python/pycairo`
-* `dev-ruby/mini_portile` test phase requires `dev-ruby/thor`
-* `sys-fs/fuse` test phase requires `app-misc/hello`
-* `sys-devel/elftoolchain` test phase requires `sys-apps/groff`
-* `sys-libs/libblockdev` test phase requires `app-admin/sudo`
+* `app-text/htmltidy` test phase requires `dev-ruby/thor`;  not reported
+* `dev-libs/gobject-introspection` test phase requires `dev-python/markdown`;  not reported
+* `dev-python/pillow` test phase requires `sys-libs/zlib`;  not reported
+* `dev-python/pycurl` test phase requires `dev-python/bottle`;  not reported
+* `dev-python/pygobject` test phase requires `dev-python/pycairo`;  not reported
+* `dev-ruby/mini_portile` test phase requires `dev-ruby/thor`;  not reported
+* `sys-fs/fuse` test phase requires `app-misc/hello`;  not reported
+* `sys-devel/elftoolchain` test phase requires `sys-apps/groff`;  not reported
+* `sys-libs/libblockdev` test phase requires `app-admin/sudo`;  not reported
 
 # Packages failing tests
 
