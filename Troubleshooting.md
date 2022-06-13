@@ -46,6 +46,7 @@
 
 ## Only with Clang
 * `dev-cpp/gtest`
+* `dev-libs/double-conversion`
 
 ## Unrelated to Clang
 * `app-arch/gzip`
