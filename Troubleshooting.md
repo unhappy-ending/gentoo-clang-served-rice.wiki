@@ -44,6 +44,7 @@
 
 ## More with Clang
 * `dev-libs/elfutils`
+* `dev-libs/libfmt`
 
 ## Only with Clang
 * `dev-cpp/gtest`
