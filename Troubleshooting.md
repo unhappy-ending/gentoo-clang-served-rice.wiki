@@ -44,11 +44,11 @@
 
 ## More with Clang
 * `dev-libs/elfutils`
-* `dev-libs/libfmt`
 
 ## Only with Clang
 * `dev-cpp/gtest`
 * `dev-libs/double-conversion`
+* `dev-libs/libfmt`
 
 ## Unrelated to Clang
 * `app-arch/gzip`
