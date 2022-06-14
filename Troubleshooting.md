@@ -42,6 +42,7 @@ This page will cover how to troubleshoot and also document packages with problem
 * `sys-fs/fuse` test phase requires `app-misc/hello`;  not reported
 * `sys-devel/elftoolchain` test phase requires `sys-apps/groff`;  not reported
 * `sys-libs/libblockdev` test phase requires `app-admin/sudo`;  not reported
+* `x11-libs/pango` test phase requires `media-fonts/cantarell`; bug [816378](https://bugs.gentoo.org/816378)
 
 # Packages failing tests
 
@@ -68,3 +69,4 @@ This page will cover how to troubleshoot and also document packages with problem
 * `dev-util/cmake` not reported
 * `dev-util/gtk-doc` not reported
 * `dev-util/umockdev` not reported
+* `x11-libs/pango` bug [836317](https://bugs.gentoo.org/836317)
