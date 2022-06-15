@@ -34,7 +34,7 @@ This page will cover how to troubleshoot and also document packages with problem
 
 ## Failures from missing dependencies
 * `app-text/htmltidy` test phase requires `dev-ruby/thor`;  bug [824534](https://bugs.gentoo.org/824534)
-* `dev-libs/gobject-introspection` test phase requires `dev-python/markdown`;  bug [719252](https://bugs.gentoo.org/719252)
+* `dev-libs/gobject-introspection` test phase requires `dev-python/markdown`;  **resolved
 * `dev-python/pillow` test phase requires `sys-libs/zlib`;  not reported
 * `dev-python/pycurl` test phase requires `dev-python/bottle`;  not reported
 * `dev-python/pygobject` test phase requires `dev-python/pycairo`;  not reported
