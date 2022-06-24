@@ -64,6 +64,7 @@ This page will cover how to troubleshoot and also document packages with problem
 * `app-shells/fish` not reported
 * `app-text/docbook-xsl-stylesheets` not reported
 * `dev-cpp/tbb` not reported
+* `dev-libs/libnl` bug [840167](https://bugs.gentoo.org/840167)
 * `dev-libs/newt` not reported
 * `dev-util/cmake` not reported
 * `dev-util/gtk-doc` not reported
