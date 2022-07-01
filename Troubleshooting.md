@@ -55,6 +55,7 @@ This page will cover how to troubleshoot and also document packages with problem
 * `dev-cpp/gtest` not reported
 * `dev-libs/double-conversion` not reported
 * `dev-libs/libfmt` not reported
+* `media-libs/harfbuzz[abi_x86_32]` bug [835457](https://bugs.gentoo.org/835457); resolved upstream
 
 ## Unrelated to Clang
 * `app-arch/gzip` not reported
