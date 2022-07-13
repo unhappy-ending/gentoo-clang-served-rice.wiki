@@ -40,11 +40,11 @@ The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes al
 
 # Documentation of found issues
 
-The following is a personal list of packages with various issues. The list is broken down into phases. The goal is for these issues to be documented, reported, and fixed regardless of whether they are Clang only or not. 
+The following is a personal list of packages with various issues. The list is broken down into phases. The goal is for these issues to be documented, reported, and fixed regardless of whether they are Clang only or not.
 
 ## Configure phase failures
 
-### Failures from USE flag settings
+### USE flag settings
 
 * `kde-apps/kio-extras` configure phase fails with `USE="-X"`;  not reported
 * `kde-frameworks/kinit` configure phase fails with `USE="-X"`;  not reported
@@ -54,17 +54,17 @@ The following is a personal list of packages with various issues. The list is br
 
 ## Compile phase failures
 
-### Failures from USE flag settings
+### USE flag settings
 
 * `sys-devel/bc` compile phase fails with `USE="libedit"`;  bug [830101](https://bugs.gentoo.org/830101)
 
-### Failures from missing dependencies
+### Missing dependencies
 
 * `sys-devel/elftoolchain` compile phase requires `sys-apps/groff`;  not reported
 
 ## Test phase failures
 
-### Failures from USE flag settings
+### USE flag settings
 
 * `app-crypt/p11-kit` test phase fails with USE="-libffi"; bug [691640](https://bugs.gentoo.org/691940)
 * `app-crypt/gcr` test phase fails with `app-cypt/gnupg[-bzip2]`;  not reported
@@ -76,7 +76,7 @@ The following is a personal list of packages with various issues. The list is br
 * `dev-vcs/git` test phase fails with `USE="-iconv"`;  not reported
 * `net-misc/wget` test phase fails with `USE="-ipv6"`;  not reported
 
-### Failures from missing dependencies
+### Missing dependencies
 
 * `app-text/htmltidy` test phase requires `dev-ruby/thor`;  bug [824534](https://bugs.gentoo.org/824534)
 * `dev-python/pillow` test phase requires `sys-libs/zlib`;  not reported
@@ -88,23 +88,22 @@ The following is a personal list of packages with various issues. The list is br
 * `sys-libs/libblockdev` test phase requires `app-admin/sudo`;  not reported
 * `x11-libs/pango` test phase requires `media-fonts/cantarell`; bug [816378](https://bugs.gentoo.org/816378)
 
-# Packages failing tests
-
-## Less with Clang
+### **Less** with Clang
 
 * `dev-cpp/tbb` not reported
 
-## More with Clang
+### **More** with Clang
+
 * `dev-libs/elfutils` not reported
 
-## Only with Clang
+### **Only** with Clang
 
 * `dev-cpp/gtest` not reported
 * `dev-libs/double-conversion` not reported
 * `dev-libs/libfmt` not reported
 * `media-libs/harfbuzz[abi_x86_32]` bug [835457](https://bugs.gentoo.org/835457); resolved upstream
 
-## Unrelated to Clang
+### **Unrelated** to Clang
 
 * `app-arch/gzip` not reported
 * `app-crypt/gcr` not reported
