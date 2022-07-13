@@ -1,6 +1,25 @@
-Using the complete LLVM toolchain system wide in Gentoo is not standard. Knowledge on how to troubleshoot various Portage phase errors is important. The key phases are configuring, compiling, testing, and installing. Any one of these phases can fail when straying off the standard Gentoo configuration.  
+Using the complete LLVM toolchain system wide in Gentoo is not standard. Knowledge on how to troubleshoot various Portage phase errors is important. The key phases are configuring, compiling, testing, and installing. Any one of these phases can fail when straying off the standard Gentoo configuration.
 
-This page will cover how to troubleshoot and also document packages with problems. Some errors are not going to be universal since Gentoo is capable of being tailored to different uses. What may affect one machine might not affect another.  
+This page will cover how to troubleshoot and also document packages with problems. Some errors are not going to be universal since Gentoo is capable of being tailored to different uses. What may affect one machine might not affect another.
+
+# A package failed to emerge
+
+If a package failed to emerge, take note of the phase it failed at. Did it fail at the **configure phase, compile phase**, or **test phase**? Each of these phases can fail for various reasons and troubleshooting each one takes a little finesse to find out why. When using Clang and the LLVM toolchain system wide, you will need to be able to diagnose if the failure is toolchain related or from some other cause, like a missing dependency or USE flag setting.
+
+## Troubleshooting the configure phase
+
+### The compiler failed to compile a test program!
+
+Check the ebuild for any specific flag overriding. Most normal people don't use flags beyond `-march` and `-O`. This isn't a normal system and uses flags like `-fvirtual-function-elimination` which can cause a test program to fail if `-flto` was filtered out by the ebuild. Gentoo developers are **not** going to expect users to use Clang only `-flto` flags and aren't likely to write flag filtering to take care of those.
+
+Solution:
+* Use the workaround `_FLAG_O_MATIC_ECLASS=1`
+* Use a local ebuild if the workaround doesn't work
+* Use a local patch if the source itself is altering system flag settings
+
+The workaround _FLAG_O_MATIC_ECLASS=1 works most of the time, but sometimes altering an offending ebuild is necessary. Worst case scenario is the filtering occurring in the actual source. For example, `x11-base/xorg-server` has the `-flto` flag and GCC link-time optimization related flags such as `-fuse-linker-plugin` filtered in the test sources. Since it doesn't filter Clang's, a compile phase error happens when the test phase is enabled because `-fvirutal-function-elimination` expects `-flto`, and hasn't been filtered.
+
+***
 
 # Configure phase failures
 
