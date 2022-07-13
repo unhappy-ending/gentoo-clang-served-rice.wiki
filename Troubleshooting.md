@@ -2,7 +2,7 @@ Using the complete LLVM toolchain system wide in Gentoo is not standard. Knowled
 
 This page will cover how to troubleshoot and also document packages with problems. Some errors are not going to be universal since Gentoo is capable of being tailored to different uses. What may affect one machine might not affect another.
 
-# A package failed to emerge
+# A package failed to emerge :(
 
 If a package failed to emerge, take note of the phase it failed at. Did it fail at the **configure phase, compile phase**, or **test phase**? Each of these phases can fail for various reasons and troubleshooting each one takes a little finesse to find out why. When using Clang and the LLVM toolchain system wide, you will need to be able to diagnose if the failure is toolchain related or from some other cause, like a missing dependency or USE flag setting.
 
@@ -17,7 +17,7 @@ Solution:
 * Use a local ebuild if the workaround doesn't work
 * Use a local patch if the source itself is altering system flag settings
 
-The workaround _FLAG_O_MATIC_ECLASS=1 works most of the time, but sometimes altering an offending ebuild is necessary. Worst case scenario is the filtering occurring in the actual source. For example, `x11-base/xorg-server` has the `-flto` flag and GCC link-time optimization related flags such as `-fuse-linker-plugin` filtered in the test sources. Since it doesn't filter Clang's, a compile phase error happens when the test phase is enabled because `-fvirutal-function-elimination` expects `-flto`, and hasn't been filtered.
+The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes altering an offending ebuild is necessary. Worst case scenario is the filtering occurring in the actual source. For example, `x11-base/xorg-server` has the `-flto` flag and GCC link-time optimization related flags such as `-fuse-linker-plugin` filtered in the test sources. Since it doesn't filter Clang's, a compile phase error happens when the test phase is enabled because `-fvirutal-function-elimination` expects `-flto`, and hasn't been filtered.
 
 ***
 
