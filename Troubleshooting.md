@@ -17,7 +17,7 @@ Solution:
 * Use a local ebuild if the workaround doesn't work
 * Use a local patch if the source itself is altering system flag settings
 
-The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes altering an offending ebuild is necessary. Worst case scenario is the filtering occurring in the actual source. For example, `x11-base/xorg-server` has the `-flto` flag and GCC link-time optimization related flags such as `-fuse-linker-plugin` filtered in the test sources. Since it doesn't filter Clang's, a compile phase error happens when the test phase is enabled because `-fvirutal-function-elimination` expects `-flto`, and hasn't been filtered.
+The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes altering an offending ebuild is necessary. Worst case scenario is the filtering occurring in the actual source. For example, `x11-base/xorg-server` has the `-flto` flag and GCC link-time optimization related flags such as `-fuse-linker-plugin` filtered in the test sources. Since it doesn't filter Clang related link-time optimization flags, a compile phase error happens when the compiling the test code to be run during the test phase because `-fvirutal-function-elimination` requires `-flto`, and hasn't been filtered.
 
 ***
 
