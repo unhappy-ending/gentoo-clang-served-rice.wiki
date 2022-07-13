@@ -32,11 +32,19 @@ Ricer solution:
 
 The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes altering an offending ebuild is necessary. Worst case scenario is the filtering occurring in the actual source. For example, `x11-base/xorg-server` has the `-flto` flag and GCC link-time optimization related flags such as `-fuse-linker-plugin` filtered in the test sources. Since it doesn't filter Clang related link-time optimization flags, a compile phase error happens when the compiling the test code to be run during the test phase because `-fvirutal-function-elimination` requires `-flto`, and hasn't been filtered.
 
+## Troubleshooting the compile phase
+
+## Troubleshooting the test phase
+
 ***
 
-# Configure phase failures
+# Documentation of found issues
 
-## Failures from USE flag settings
+The following is a personal list of packages with various issues. The list is broken down into phases. The goal is for these issues to be documented, reported, and fixed regardless of whether they are Clang only or not. 
+
+## Configure phase failures
+
+### Failures from USE flag settings
 
 * `kde-apps/kio-extras` configure phase fails with `USE="-X"`;  not reported
 * `kde-frameworks/kinit` configure phase fails with `USE="-X"`;  not reported
@@ -44,19 +52,19 @@ The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes al
 * `kde-plasma/libksysguard` configure phase fails with `USE="-X"`;  not reported
 * `kde-plasma/plasma-pa` configure phase fails with `media-sound/pulseaudio[-glib]`;  not reported
 
-# Compile phase failures
+## Compile phase failures
 
-## Failures from USE flag settings
+### Failures from USE flag settings
 
 * `sys-devel/bc` compile phase fails with `USE="libedit"`;  bug [830101](https://bugs.gentoo.org/830101)
 
-## Failures from missing dependencies
+### Failures from missing dependencies
 
 * `sys-devel/elftoolchain` compile phase requires `sys-apps/groff`;  not reported
 
-# Test phase failures
+## Test phase failures
 
-## Failures from USE flag settings
+### Failures from USE flag settings
 
 * `app-crypt/p11-kit` test phase fails with USE="-libffi"; bug [691640](https://bugs.gentoo.org/691940)
 * `app-crypt/gcr` test phase fails with `app-cypt/gnupg[-bzip2]`;  not reported
@@ -68,7 +76,7 @@ The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes al
 * `dev-vcs/git` test phase fails with `USE="-iconv"`;  not reported
 * `net-misc/wget` test phase fails with `USE="-ipv6"`;  not reported
 
-## Failures from missing dependencies
+### Failures from missing dependencies
 
 * `app-text/htmltidy` test phase requires `dev-ruby/thor`;  bug [824534](https://bugs.gentoo.org/824534)
 * `dev-python/pillow` test phase requires `sys-libs/zlib`;  not reported
