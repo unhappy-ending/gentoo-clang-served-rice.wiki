@@ -6,7 +6,7 @@ This page will cover how to troubleshoot and also document packages with problem
 
 If a package failed to emerge, take note of the phase it failed at. Did it fail at the **configure phase, compile phase**, or **test phase**? Each of these phases can fail for various reasons and troubleshooting each one takes a little finesse to find out why. When using Clang and the LLVM toolchain system wide, you will need to be able to diagnose if the failure is toolchain related or from some other cause, like a missing dependency or USE flag setting.
 
-## Troubleshooting the configure phase
+## Configure phase
 
 ### The compiler failed to compile a test program!
 
@@ -32,9 +32,9 @@ Ricer solution:
 
 The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes altering an offending ebuild is necessary. Worst case scenario is the filtering occurring in the actual source. For example, `x11-base/xorg-server` has the `-flto` flag and GCC link-time optimization related flags such as `-fuse-linker-plugin` filtered in the test sources. Since it doesn't filter Clang related link-time optimization flags, a compile phase error happens when the compiling the test code to be run during the test phase because `-fvirutal-function-elimination` requires `-flto`, and hasn't been filtered.
 
-## Troubleshooting the compile phase
+## Compile phase
 
-## Troubleshooting the test phase
+## Test phase
 
 ***
 
