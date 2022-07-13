@@ -1,0 +1,1 @@
+Diagnostics are important for finding misbehaving code or user settings that break things. 
