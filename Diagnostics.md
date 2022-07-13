@@ -1,4 +1,4 @@
-Diagnostics are important for finding misbehaving code or user settings that break things. These should be added **after** you've already defined your CFLAGS, CXXFLAGS, and LDFLAGS. Diagnostic flags are manually duplicated in CXXFLAGS instead of carrying them over from CFLAGS because `-Werror=implicit-function-declaration` shouldn't be used when compiling C++ code.
+Diagnostics are important for finding misbehaving code or unruly user settings that break things. Package testing can only go so far, some packages pass tests fine but can still have segmentation faults or failing to be linked against from being compiled incorrectly. These diagnostic flags should be added **after** you've already defined your CFLAGS, CXXFLAGS, and LDFLAGS. The reason diagnostic flags are manually duplicated in CXXFLAGS instead of carrying them over from CFLAGS is because `-Werror=implicit-function-declaration` shouldn't be used when compiling C++ code.
 
 # CFLAGS
 
