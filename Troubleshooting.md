@@ -4,7 +4,7 @@ This page will cover how to troubleshoot and also document packages with problem
 
 # Configure phase failures
 
-The following packages are failing from USE flag settings:
+## Failures from USE flag settings
 
 * `kde-apps/kio-extras` configure phase fails with `USE="-X"`;  not reported
 * `kde-frameworks/kinit` configure phase fails with `USE="-X"`;  not reported
@@ -15,14 +15,17 @@ The following packages are failing from USE flag settings:
 # Compile phase failures
 
 ## Failures from USE flag settings
+
 * `sys-devel/bc` compile phase fails with `USE="libedit"`;  bug [830101](https://bugs.gentoo.org/830101)
 
 ## Failures from missing dependencies
+
 * `sys-devel/elftoolchain` compile phase requires `sys-apps/groff`;  not reported
 
 # Test phase failures
 
-### Failures from USE flag settings
+## Failures from USE flag settings
+
 * `app-crypt/p11-kit` test phase fails with USE="-libffi"; bug [691640](https://bugs.gentoo.org/691940)
 * `app-crypt/gcr` test phase fails with `app-cypt/gnupg[-bzip2]`;  not reported
 * `app-crypt/gnupg` test phase fails with `net-misc/openssh[-ssl]`; bug [833148](https://bugs.gentoo.org/833148)
@@ -33,7 +36,8 @@ The following packages are failing from USE flag settings:
 * `dev-vcs/git` test phase fails with `USE="-iconv"`;  not reported
 * `net-misc/wget` test phase fails with `USE="-ipv6"`;  not reported
 
-### Failures from missing dependencies
+## Failures from missing dependencies
+
 * `app-text/htmltidy` test phase requires `dev-ruby/thor`;  bug [824534](https://bugs.gentoo.org/824534)
 * `dev-python/pillow` test phase requires `sys-libs/zlib`;  not reported
 * `dev-python/pycurl` test phase requires `dev-python/bottle`;  not reported
@@ -46,19 +50,22 @@ The following packages are failing from USE flag settings:
 
 # Packages failing tests
 
-### Less with Clang
+## Less with Clang
+
 * `dev-cpp/tbb` not reported
 
-### More with Clang
+## More with Clang
 * `dev-libs/elfutils` not reported
 
-### Only with Clang
+## Only with Clang
+
 * `dev-cpp/gtest` not reported
 * `dev-libs/double-conversion` not reported
 * `dev-libs/libfmt` not reported
 * `media-libs/harfbuzz[abi_x86_32]` bug [835457](https://bugs.gentoo.org/835457); resolved upstream
 
-### Unrelated to Clang
+## Unrelated to Clang
+
 * `app-arch/gzip` not reported
 * `app-crypt/gcr` not reported
 * `app-crypt/libsecret` not reported
