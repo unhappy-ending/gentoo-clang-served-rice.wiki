@@ -4,9 +4,8 @@ This page will cover how to troubleshoot and also document packages with problem
 
 # Configure phase failures
 
-The following packages are failing the configure phase. These do not seem to be Clang related.
+The following packages are failing from USE flag settings:
 
-### Failures from USE flag settings
 * `kde-apps/kio-extras` configure phase fails with `USE="-X"`;  not reported
 * `kde-frameworks/kinit` configure phase fails with `USE="-X"`;  not reported
 * `kde-frameworks/kio` configure phase fails with `USE="-X"`;  not reported
@@ -14,8 +13,6 @@ The following packages are failing the configure phase. These do not seem to be 
 * `kde-plasma/plasma-pa` configure phase fails with `media-sound/pulseaudio[-glib]`;  not reported
 
 # Compile phase failures
-
-The following packages are failing the compile phase. 
 
 ## Failures from USE flag settings
 * `sys-devel/bc` compile phase fails with `USE="libedit"`;  bug [830101](https://bugs.gentoo.org/830101)
