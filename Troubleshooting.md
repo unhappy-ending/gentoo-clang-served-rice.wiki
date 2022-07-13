@@ -21,7 +21,7 @@ Solution:
 * If the source is at fault, use a local patch
 * Regardless, report the offending package not respecting the chosen system compiler
 
-#### Failures from flag filtering
+#### Flag filtering causing failures
 
 Check the ebuild for any specific flag overriding. Most normal people don't use flags beyond `-march` and `-O`. This isn't a normal system and uses flags like `-fvirtual-function-elimination` which can cause a test program to fail if `-flto` was filtered out by the ebuild. Gentoo developers are **not** going to expect users to use Clang only `-flto` flags and aren't likely to write flag filtering to take care of those.
 
@@ -31,6 +31,13 @@ Ricer solution:
 * Use a local patch if the source itself is altering system flag settings
 
 The workaround `_FLAG_O_MATIC_ECLASS=1` works most of the time, but sometimes altering an offending ebuild is necessary. Worst case scenario is the filtering occurring in the actual source. For example, `x11-base/xorg-server` has the `-flto` flag and GCC link-time optimization related flags such as `-fuse-linker-plugin` filtered in the test sources. Since it doesn't filter Clang related link-time optimization flags, a compile phase error happens when the compiling the test code to be run during the test phase because `-fvirutal-function-elimination` requires `-flto`, and hasn't been filtered.
+
+Proper solution:
+* Remove the offending flags and trust the developers to remove harmful flags as the ebuilds dictate
+
+This is the proper way to handle things. It's possible to make an appeal to the maintainer to remove the flag filtering if it's possible to prove the built package behaves properly.
+
+#### LLD specific flags causing failures
 
 ## Compile phase
 
