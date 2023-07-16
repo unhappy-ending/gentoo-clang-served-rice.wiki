@@ -99,7 +99,7 @@ The following is a personal list of packages with various issues. The list is br
 
 ### **Less** with Clang
 
-* `dev-cpp/tbb` not reported
+
 
 ### **More** with Clang
 
@@ -114,7 +114,6 @@ The following is a personal list of packages with various issues. The list is br
 
 ### **Unrelated** to Clang
 
-* `app-arch/gzip` not reported
 * `app-crypt/gcr` not reported
 * `app-crypt/libsecret` not reported
 * `app-portage/gemato` not reported
