@@ -73,10 +73,11 @@ The following is a personal list of packages with various issues. The list is br
 
 ### USE flag settings
 
+* `app-arch/gzip` test phase fails with `sys-apps/util-linux[-ncurses]`; not reported
 * `app-crypt/p11-kit` test phase fails with USE="-libffi"; bug [691640](https://bugs.gentoo.org/691940)
 * `app-crypt/gcr` test phase fails with `app-cypt/gnupg[-bzip2]`;  not reported
 * `app-crypt/gnupg` test phase fails with `net-misc/openssh[-ssl]`; bug [833148](https://bugs.gentoo.org/833148)
-* `app-arch/gzip` test phase fails with `sys-apps/util-linux[-ncurses]`; not reported
+* `app-portage/gemato` test phase fails with `app-crypt/gnupg[-ssl]`; not reported
 * `dev-libs/gmp` test phase fails with `USE="cxx"`;  not reported
 * `dev-libs/libpcre2` test phase fails with `USE="jit"`;  not reported
 * `dev-libs/openssl` test phase fails with `USE="-weak-ssl-ciphers"`;  not reported
