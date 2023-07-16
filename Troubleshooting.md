@@ -119,7 +119,6 @@ The following is a personal list of packages with various issues. The list is br
 * `app-portage/gemato` not reported
 * `app-shells/fish` not reported
 * `app-text/docbook-xsl-stylesheets` not reported
-* `dev-cpp/tbb` not reported
 * `dev-libs/libnl` bug [840167](https://bugs.gentoo.org/840167)
 * `dev-libs/newt` not reported
 * `dev-util/cmake` not reported
