@@ -107,10 +107,8 @@ The following is a personal list of packages with various issues. The list is br
 
 ### **Only** with Clang
 
-* `dev-cpp/gtest` not reported
 * `dev-libs/double-conversion` not reported
 * `dev-libs/libfmt` not reported
-* `media-libs/harfbuzz[abi_x86_32]` bug [835457](https://bugs.gentoo.org/835457); resolved upstream
 
 ### **Unrelated** to Clang
 
