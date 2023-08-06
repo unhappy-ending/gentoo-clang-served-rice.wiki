@@ -66,12 +66,6 @@ For shared code ELF allows interposing of symbols by the dynamic linker. This me
 
 Stack smashing protection helps the compiler detect stack buffer overflows. The extra checks cause extra overhead so off with their heads.
 
-### -fveclib=libmvec
-
-**WARNING: Clang specfic flag! Don't use it with GCC!**
-
-Use the auto-vectorization features of glibc's vector math library, libmvec. If you aren't using glibc, then remove the flag.
-
 ### -fvirtual-function-elimination
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
