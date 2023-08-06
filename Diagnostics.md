@@ -14,7 +14,7 @@ Diagnostics are important for finding misbehaving code or unruly user settings t
 
 ### -Werror=incompatible-library-redeclaration
 
-### -Werror=odr
+### -Werror=strict-aliasing
 
 ### -Wextra
 
@@ -28,12 +28,16 @@ Diagnostics are important for finding misbehaving code or unruly user settings t
 
 ### -Werror=format-security
 
-### -Werror=incompatible-library-redeclaration
-
 ### -Werror=odr
+
+### -Werror=strict-aliasing
 
 ### -Wextra
 
 # LDFLAGS
 
 ### -Wl,--defsym=__gentoo_check_ldflags__=0
+
+# FEATURES
+
+### qa-unresolved-soname-deps
