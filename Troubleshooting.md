@@ -95,6 +95,7 @@ The following is a personal list of packages with various issues. The list is br
 * `dev-python/pygobject` test phase requires `dev-python/pycairo`;  not reported
 * `dev-ruby/mini_portile` test phase requires `dev-ruby/thor`;  not reported
 * `sys-fs/fuse` test phase requires `app-misc/hello`;  not reported
+* `sys-fs/fuse` test phase requires `dev-python/looseversion`;  not reported
 * `sys-devel/elftoolchain` test phase requires `sys-apps/groff`;  not reported
 * `sys-libs/libblockdev` test phase requires `app-admin/sudo`;  not reported
 * `x11-libs/pango` test phase requires `media-fonts/cantarell`; bug [816378](https://bugs.gentoo.org/816378)
