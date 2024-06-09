@@ -5,7 +5,6 @@ Some code gen flags to help optimize file size:
 Gentoo defaults:
 
 `stat /usr/bin/ninja-reference`
-`File: /usr/bin/ninja-reference`
 `Size: 283736          Blocks: 560        IO Block: 4096   regular file`
 
 -fdata-sections:
