@@ -4,58 +4,66 @@ Using Clang and the LLVM toolchain system wide in Gentoo is experimental. It's b
 ***
 
 
-**Gentoo defaults:**
+### **Gentoo defaults:**
 
 `stat /usr/bin/ninja-reference` \
-`Size: 283736          Blocks: 560        IO Block: 4096   regular file`
+`Size: 283736`
 
 
-**-fdata-sections:**
-
-`stat /usr/bin/ninja-reference` \
-`Size: 283736          Blocks: 560        IO Block: 4096   regular file`
-
-**-ffunction-sections:**
+### **-fdata-sections:**
 
 `stat /usr/bin/ninja-reference` \
-`Size: 283736          Blocks: 560        IO Block: 4096   regular file`
+`Size: 283736`
 
-**-Wl,--gc-sections:** decrease of 1.00%
-
-`stat /usr/bin/ninja-reference` \
-`Size: 283344          Blocks: 560        IO Block: 4096   regular file`
-
-**-Wl,--icf=all:** decrease of 1.08%
+### **-ffunction-sections:**
 
 `stat /usr/bin/ninja-reference` \
-`Size: 263176          Blocks: 520        IO Block: 4096   regular file`
+`Size: 283736`
 
-**-Wl,-O2:** decrease of 1.00%
-
-`stat /usr/bin/ninja-reference` \
-`Size: 283464          Blocks: 560        IO Block: 4096   regular file`
-
-**-fdata-sections -Wl,--gc-sections**: decrease of 1.00%
+### **-Wl,--gc-sections:**
 
 `stat /usr/bin/ninja-reference` \
-`Size: 283240          Blocks: 560        IO Block: 4096   regular file`
+`Size: 283344`
+_Decrease of 1.00%_
 
-**-ffunction-sections -Wl,--gc-sections:** decrease of 1.04%
-
-`stat /usr/bin/ninja-reference` \
-`Size: 273920          Blocks: 536        IO Block: 4096   regular file`
-
-**-fdata-sections -ffunction-sections -Wl,--gc-sections:** decrease of 1.04%
+### **-Wl,--icf=all:**
 
 `stat /usr/bin/ninja-reference` \
-`Size: 273768          Blocks: 536        IO Block: 4096   regular file`
+`Size: 263176`
+_Decrease of 1.08%_
 
-**-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all:** decrease of 1.12%
-
-`stat /usr/bin/ninja-reference` \
-`Size: 253128          Blocks: 496        IO Block: 4096   regular file`
-
-**-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2:** decrease of 1.12%
+### **-Wl,-O2:**
 
 `stat /usr/bin/ninja-reference` \
-`Size: 252952          Blocks: 496        IO Block: 4096   regular file`
+`Size: 283464`
+_Decrease of 1.00%_
+
+### **-fdata-sections -Wl,--gc-sections**:
+
+`stat /usr/bin/ninja-reference` \
+`Size: 283240`
+_Decrease of 1.00%_
+
+### **-ffunction-sections -Wl,--gc-sections:**
+
+`stat /usr/bin/ninja-reference` \
+`Size: 273920`
+_Decrease of 1.04%_
+
+### **-fdata-sections -ffunction-sections -Wl,--gc-sections:**
+
+`stat /usr/bin/ninja-reference` \
+`Size: 273768`
+_Decrease of 1.04%_
+
+### **-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all:**
+
+`stat /usr/bin/ninja-reference` \
+`Size: 253128`
+_Decrease of 1.12%_
+
+### **-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2:**
+
+`stat /usr/bin/ninja-reference` \
+`Size: 252952`
+_Decrease of 1.12%_
