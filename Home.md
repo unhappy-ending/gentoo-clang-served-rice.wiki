@@ -4,66 +4,47 @@ Using Clang and the LLVM toolchain system wide in Gentoo is experimental. It's b
 ***
 
 
-### **Gentoo defaults:**
+**Gentoo defaults:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736`
 
-`stat /usr/bin/ninja-reference` \
-`Size: 283736`
 
+**-fdata-sections:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736`
 
-### **-fdata-sections:**
+**-ffunction-sections:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736`
 
-`stat /usr/bin/ninja-reference` \
-`Size: 283736`
+**-Wl,--gc-sections:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283344` -1.00%
 
-### **-ffunction-sections:**
+**-Wl,--icf=all:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 263176` -1.08%
 
-`stat /usr/bin/ninja-reference` \
-`Size: 283736`
+**-Wl,-O2:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283464` -1.00%
 
-### **-Wl,--gc-sections:**
+**-fdata-sections -Wl,--gc-sections**: \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283240` -1.00%
 
-`stat /usr/bin/ninja-reference` \
-`Size: 283344`
-_Decrease of 1.00%_
+**-ffunction-sections -Wl,--gc-sections:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 273920` -1.04%
 
-### **-Wl,--icf=all:**
+**-fdata-sections -ffunction-sections -Wl,--gc-sections:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 273768` -1.04%
 
-`stat /usr/bin/ninja-reference` \
-`Size: 263176`
-_Decrease of 1.08%_
+**-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 253128` -1.12%
 
-### **-Wl,-O2:**
-
-`stat /usr/bin/ninja-reference` \
-`Size: 283464`
-_Decrease of 1.00%_
-
-### **-fdata-sections -Wl,--gc-sections**:
-
-`stat /usr/bin/ninja-reference` \
-`Size: 283240`
-_Decrease of 1.00%_
-
-### **-ffunction-sections -Wl,--gc-sections:**
-
-`stat /usr/bin/ninja-reference` \
-`Size: 273920`
-_Decrease of 1.04%_
-
-### **-fdata-sections -ffunction-sections -Wl,--gc-sections:**
-
-`stat /usr/bin/ninja-reference` \
-`Size: 273768`
-_Decrease of 1.04%_
-
-### **-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all:**
-
-`stat /usr/bin/ninja-reference` \
-`Size: 253128`
-_Decrease of 1.12%_
-
-### **-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2:**
-
-`stat /usr/bin/ninja-reference` \
-`Size: 252952`
-_Decrease of 1.12%_
+**-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2:** \
+&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;`Size: 252952` -1.12%
