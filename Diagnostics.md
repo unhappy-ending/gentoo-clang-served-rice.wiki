@@ -6,8 +6,6 @@ Diagnostics are important for finding misbehaving code or unruly user settings t
 
 ### -frecord-gcc-switches
 
-### -Wall
-
 ### -Werror=format-security
 
 ### -Werror=implicit-function-declaration
@@ -16,23 +14,17 @@ Diagnostics are important for finding misbehaving code or unruly user settings t
 
 ### -Werror=strict-aliasing
 
-### -Wextra
-
 # CXXFLAGS
 
 ### -fdiagnostics-color=always
 
 ### -frecord-gcc-switches
 
-### -Wall
-
 ### -Werror=format-security
 
 ### -Werror=odr
 
 ### -Werror=strict-aliasing
-
-### -Wextra
 
 # LDFLAGS
 
