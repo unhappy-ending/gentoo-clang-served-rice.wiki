@@ -191,7 +191,6 @@ As storage space and RAM storage increases in size but also drop in price a 10% 
 ***
 # Caution! 
 
-* It's important to note that `dev-build/ninja` will fail during the test phase when passing _-fvirtual-function-elimination -Wl,--lto-whole-program-vtables_.
-* In addition, `dev-build/cmake` fails during the test phase when passing _-flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables, -Wl,--icf=all_ and the Gentoo default _-Wl,--as-needed_.
+It's important to note that `dev-build/cmake` fails during the test phase when passing _-flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables, -Wl,--icf=all_, and the Gentoo default _-Wl,--as-needed_.
 
 **_The flags discussed in this page are for testing purposes only. Do not enable them if you want to build and run properly, they are integral building tools!_**
