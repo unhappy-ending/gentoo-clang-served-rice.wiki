@@ -7,7 +7,7 @@ This is Gentoo's default compiler settings and what the following examples will 
 &nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736`
 
-## Code generation
+### Code generation
 
 The following examples show how code generation flags can change a program's size during compile and link time.
 
@@ -102,7 +102,7 @@ The following examples show how code generation flags can change a program's siz
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262784` -7.38%
 
-## Link time optimization
+### Link time optimization
 
 Passing _-flto_ has potential to reduce the size of a binary. 
 
@@ -113,7 +113,7 @@ Passing _-flto_ has potential to reduce the size of a binary.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 261312` -7.90%
 
-## De-virtualization
+### De-virtualization
 
 The following applies only to C++ code.
 
@@ -141,10 +141,11 @@ The following examples require _-flto_ to be passed. _-fwhole-program-vtables_ b
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 260648` -8.14%
 
 ***
+## Combinations
 
-Several examples combining various methods to maximize file size reduction.
+Combining the above principles can offer various methods to maximize file size reduction. It's not always possible to use all methods for all code. Try to use what works best when possible.
 
-## Code generation + link time optimization
+### Code generation + link time optimization
 
 **-fdata-sections -ffunction-sections -flto -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
@@ -153,7 +154,7 @@ Several examples combining various methods to maximize file size reduction.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 254488` -10.31%
 
-## Link time optimization + de-virtualization
+### Link time optimization + de-virtualization
 
 **-flto -fstrict-vtable-pointers** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
@@ -171,7 +172,7 @@ Several examples combining various methods to maximize file size reduction.
 
 In these particular cases, combining link time optimization flags with code generation flags doesn't reduce the binary size more than code generation flags.
 
-## Code generation + Link time optimization + de-virtualization
+### Code generation + Link time optimization + de-virtualization
 
 **-fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
@@ -181,14 +182,14 @@ In these particular cases, combining link time optimization flags with code gene
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 250080` -11.86%
 
 ***
-### In conclusion
+## In conclusion
 
 Small file size savings aren't massive gains but as the OS grows larger the reduction savings also grow. Using the measured examples supplied the average percentage is a 9% size reduction. A /usr directory that's sitting at 10gb would hover around 1gb of storage space saved compared to baseline. This is also true for programs residing in memory, the smaller the footprint the more RAM available for other needs.
 
 As storage space and RAM storage increases in size but also drop in price a 10% difference doesn't seem that impressive. People using constrained systems would have greater benefits in this case, but free space is free space so why not? 
 
 ***
-### Caution! 
+# Caution! 
 
 * It's important to note that `dev-build/ninja` will fail during the test phase when passing _-fvirtual-function-elimination -Wl,--lto-whole-program-vtables_.
 * `dev-build/cmake` fails during the test phase when passing `-flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables, -Wl,--icf=all` and the Gentoo default _-Wl,--as-needed_.
