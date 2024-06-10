@@ -147,18 +147,24 @@ Both options increased the final binary size compared to standard _-flto_.
 **-flto -fstrict-vtable-pointers** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-`stat /usr/bin/ninja-reference` \
-`Size: 257408` -1.10%
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 257408` -1.10%
 
 Link time optimization flags combined with link time code reduction flags.
 
 **-flto -fstrict-vtable-pointers -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
-`stat /usr/bin/ninja-reference` \
-`Size: 251000` -1.13%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 251000` -1.13%
 
 Adding -fdata-sections and -ffunction-sections changes nothing, but note the de-virtualization flags are for C++ code only. 
 
 **-fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
-`stat /usr/bin/ninja-reference` \
-`Size: 251000` -1.13%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 251000` -1.13%
