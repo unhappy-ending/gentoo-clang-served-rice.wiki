@@ -7,7 +7,7 @@ This is Gentoo's default compiler settings and what the following examples will 
 &nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736`
 
-## Code generation effects on optimizing file size
+## Code generation
 
 The following examples show how code generation flags can change a program's size during compile and link time.
 
@@ -102,7 +102,7 @@ The following examples show how code generation flags can change a program's siz
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262784` -7.38%
 
-## Link time optimization effects on file size
+## Link time optimization
 
 Passing _-flto_ has potential to reduce the size of a binary. 
 
@@ -113,7 +113,7 @@ Passing _-flto_ has potential to reduce the size of a binary.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 261312` -7.90%
 
-## De-virtualization effects on file size
+## De-virtualization
 
 The following applies only to C++ code.
 
@@ -181,7 +181,7 @@ In these particular cases, combining link time optimization flags with code gene
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 250080` -11.86%
 
 ***
-## In conclusion
+### In conclusion
 
 Small file size savings aren't massive gains but as the OS grows larger the reduction savings also grow. Using the measured examples supplied the average percentage is a 9% size reduction. A /usr directory that's sitting at 10gb would hover around 1gb of storage space saved compared to baseline. This is also true for programs residing in memory, the smaller the footprint the more RAM available for other needs.
 
