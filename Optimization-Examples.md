@@ -1,6 +1,6 @@
-## Code generation effects on optimizing file size
+## Baseline Gentoo defaults -O2 -pipe -Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs
 
-The following examples show how code generation flags can change a program's size during compile and link time. `dev-build/cmake` and `dev-build/ninja` are being used as test subjects for their minimal usage of developer set *FLAGS. _Gentoo defaults_ will be the baseline to be compared against.
+`dev-build/cmake` and `dev-build/ninja` are being used as test subjects for their minimal usage of developer set *FLAGS. _Gentoo defaults_ will be the baseline to be compared against.
 
 **Gentoo defaults** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
@@ -8,6 +8,10 @@ The following examples show how code generation flags can change a program's siz
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736`
+
+## Code generation effects on optimizing file size
+
+The following examples show how code generation flags can change a program's size during compile and link time.
 
 **-fdata-sections** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
