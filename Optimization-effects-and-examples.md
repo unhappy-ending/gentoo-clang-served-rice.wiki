@@ -104,7 +104,7 @@ The following examples show how code generation flags can change a program's siz
 
 ## Link time optimization effects on file size
 
-Passing -flto has potential to reduce the size of a binary. 
+Passing _-flto_ has potential to reduce the size of a binary. 
 
 **-flto** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
@@ -113,7 +113,9 @@ Passing -flto has potential to reduce the size of a binary.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 261312` -7.90%
 
-## De-virtualization of C++ code
+## De-virtualization effects on file size
+
+The following applies only to C++ code.
 
 **-fstrict-vtable-pointers** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
@@ -122,7 +124,7 @@ Passing -flto has potential to reduce the size of a binary.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 279416` -1.52%
 
-Both of the following examples require _-flto_ to be passed. _-fwhole-program-vtables_ being passed without _-flto_ will cause the compiler to fail with an error message. _-fvirtual-function-elimination_ requires _-fwhole-program-vtables_ but will not cause a compiler failure, it will simply be ignored with no change to the resulting binary.
+The following examples require _-flto_ to be passed. _-fwhole-program-vtables_ being passed without _-flto_ will cause the compiler to fail with an error message. _-fvirtual-function-elimination_ requires _-fwhole-program-vtables_ but will not cause a compiler failure, it will simply be ignored with no change to the resulting binary.
 
 **-fwhole-program-vtables** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
@@ -139,6 +141,8 @@ Both of the following examples require _-flto_ to be passed. _-fwhole-program-vt
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 260648` -8.14%
 
 ***
+
+Several examples combining various methods to maximize file size reduction.
 
 ## Code generation + link time optimization
 
@@ -165,7 +169,7 @@ Both of the following examples require _-flto_ to be passed. _-fwhole-program-vt
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 256664` -9.54%
 
-In this particular cases, combining link time optimization flags with code generation flags doesn't reduce the binary size more than the code generation flags alone. 
+In these particular cases, combining link time optimization flags with code generation flags doesn't reduce the binary size more than code generation flags.
 
 ## Code generation + Link time optimization + de-virtualization
 
@@ -175,6 +179,13 @@ In this particular cases, combining link time optimization flags with code gener
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 250080` -11.86%
+
+***
+## In conclusion
+
+Small file size savings aren't massive gains but as the OS grows larger the reduction savings also grow. Using the measured examples supplied the average percentage is a 9% size reduction. A /usr directory that's sitting at 10gb would hover around 1gb of storage space saved compared to baseline. This is also true for programs residing in memory, the smaller the footprint the more RAM available for other needs.
+
+As storage space and RAM storage increases in size but also drop in price a 10% difference doesn't seem that impressive. People using constrained systems would have greater benefits in this case, but free space is free space so why not? 
 
 ***
 ### Caution! 
