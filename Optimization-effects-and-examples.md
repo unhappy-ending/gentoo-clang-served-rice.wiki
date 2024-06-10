@@ -177,7 +177,7 @@ In this particular cases, combining link time optimization flags with code gener
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 250080` -11.86%
 
 ***
-# Notes: 
+### Caution! 
 
 * It's important to note that `dev-build/ninja` will fail during the test phase when passing _-fvirtual-function-elimination -Wl,--lto-whole-program-vtables_.
 * `dev-build/cmake` fails during the test phase when passing -flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables, -Wl,--icf=all and the Gentoo default -Wl,--as-needed.
