@@ -1,4 +1,4 @@
-## Baseline Gentoo defaults -O2 -pipe -Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs
+Baseline Gentoo defaults -O2 -pipe -Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs
 
 `dev-build/cmake` and `dev-build/ninja` are being used as test subjects for their minimal usage of developer set *FLAGS. _Gentoo defaults_ will be the baseline to be compared against.
 
