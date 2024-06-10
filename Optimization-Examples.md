@@ -92,7 +92,7 @@ Using -flto can also reduce the size of a binary.
 
 **-Wl,--lto-O3** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake`
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8640832` +3.17%
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 273968` -3.44% baseline, +4.84% -flto
@@ -101,28 +101,28 @@ Using -flto can also reduce the size of a binary.
 
 **-fdata-sections -ffunction-sections -flto -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake`
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 7851360` -6.26%
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 254488` -10.31%
 
-In this particular case, combining link time optimization flags with code generation flags doesn't further reduce the binary size more so than the code generation flags alone.
+In this particular cases, combining link time optimization flags with code generation flags doesn't reduce the binary size more than the code generation flags alone. 
 
 # De-virtualization of C++ code
 
 **-fforce-emit-vtables** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake`
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8421760` +0.56%
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 284248` +1.00%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 284248` +0.18%
 
 **-fstrict-vtable-pointers** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 279416` -1.02%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 279416` -1.52%
 
 Both of the following examples require _-flto_ to be passed. _-fwhole-program-vtables_ being passed without _-flto_ will cause the compiler to fail with an error message. _-fvirtual-function-elimination_ requires _-fwhole-program-vtables_ but will not cause a compiler failure, it will simply be ignored with no change to the resulting binary.
 
@@ -131,14 +131,14 @@ Both of the following examples require _-flto_ to be passed. _-fwhole-program-vt
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262360` -1.08%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262360` -7.53%
 
 **-fvirtual-function-elimination** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262360` -1.08%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262360` -7.53%
 
 Both options increased the final binary size compared to standard _-flto_.
 
@@ -147,16 +147,16 @@ Both options increased the final binary size compared to standard _-flto_.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 257408` -1.10%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 257408` -9.28%
 
-Link time optimization flags combined with link time code reduction flags.
+# Link time optimization flags combined with link time code reduction flags.
 
 **-flto -fstrict-vtable-pointers -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake`
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 251000` -1.13%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 251000` -11.54%
 
 Adding -fdata-sections and -ffunction-sections changes nothing, but note the de-virtualization flags are for C++ code only. 
 
@@ -165,4 +165,4 @@ Adding -fdata-sections and -ffunction-sections changes nothing, but note the de-
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;``
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 251000` -1.13%
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 251000` -11.54%
