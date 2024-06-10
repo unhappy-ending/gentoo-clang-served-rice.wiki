@@ -193,4 +193,4 @@ As storage space and RAM storage increases in size but also drop in price a 10% 
 
 It's important to note that `dev-build/cmake` fails during the test phase when passing _-flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables, -Wl,--icf=all_, and the Gentoo default _-Wl,--as-needed_.
 
-**_The flags discussed in this page are for testing purposes only. Do not enable them if you want to build and run properly, they are integral building tools!_**
+**_The flags tested in this page are for testing purposes only. Do not enable them since cmake is required to build and run properly, it's an integral building tool!_**
