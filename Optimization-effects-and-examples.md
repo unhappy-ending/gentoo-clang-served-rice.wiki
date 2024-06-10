@@ -180,6 +180,6 @@ In this particular cases, combining link time optimization flags with code gener
 ### Caution! 
 
 * It's important to note that `dev-build/ninja` will fail during the test phase when passing _-fvirtual-function-elimination -Wl,--lto-whole-program-vtables_.
-* `dev-build/cmake` fails during the test phase when passing -flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables, -Wl,--icf=all and the Gentoo default -Wl,--as-needed.
+* `dev-build/cmake` fails during the test phase when passing `-flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables, -Wl,--icf=all` and the Gentoo default _-Wl,--as-needed_.
 
-**_The flags discussed in this page are for testing purposes only, do not enable them if you want to build and run properly, they are integral building tools!_**
+**_The flags discussed in this page are for testing purposes only. Do not enable them if you want to build and run properly, they are integral building tools!_**
