@@ -75,7 +75,7 @@ Size: 283464
 ```
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
-| cmake | 8375264 | 8019008 | -0.19 |
+| cmake | 8375264 | 8359632 | -0.19 |
 | ninja | 283344 | 263176 | -0.10 |
 
 **-fdata-sections -Wl,--gc-sections**
@@ -107,6 +107,19 @@ Size: 273920
 **-fdata-sections -ffunction-sections -Wl,--gc-sections**
 ```js
 # stat /usr/bin/cmake
+Size: 8184016
+
+# stat /usr/bin/ninja-reference
+Size: 262760
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8184016 | -2.28 |
+| ninja | 283736 | 262760 | -3.51 |
+
+**-fdata-sections -ffunction-sections -Wl,--icf=all**
+```js
+# stat /usr/bin/cmake
 Size: 7917680
 
 # stat /usr/bin/ninja-reference
@@ -114,7 +127,7 @@ Size: 262760
 ```
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
-| cmake | 8184016 | 7917680 | -5.46 |
+| cmake | 8375264 | 7917680 | -5.46 |
 | ninja | 283736 | 262760 | -7.39 |
 
 **-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all**
@@ -127,7 +140,7 @@ Size: 253128
 ```
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
-| cmake | 8184016 | 7751248 | -7.45 |
+| cmake | 8375264 | 7751248 | -7.45 |
 | ninja | 283736 | 253128 | -10.79 |
 
 **-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
@@ -140,7 +153,7 @@ Size: 252952
 ```
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
-| cmake | 8184016 | 7737568 | -7.61 |
+| cmake | 8375264 | 7737568 | -7.61 |
 | ninja | 283736 | 252952 | -10.85 |
 
 **-Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
@@ -153,7 +166,7 @@ Size: 262576
 ```
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
-| cmake | 8184016 | 7992912 | -4.57 |
+| cmake | 8375264 | 7992912 | -4.57 |
 | ninja | 283736 | 262576 | -7.46 |
 
 **-Wl,--gc-sections -Wl,--icf=all**
@@ -166,46 +179,70 @@ Size: 262784
 ```
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
-| cmake | 8184016 | 8006736 | -4.40 |
+| cmake | 8375264 | 8006736 | -4.40 |
 | ninja | 283736 | 262784 | -7.38 |
 
 ## Link time optimization
 
 Passing _-flto_ has potential to reduce the size of a binary. 
 
-**-flto** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8154144` -2.64%
+**-flto**
+```js
+# stat /usr/bin/cmake
+Size: 8154144
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 261312` -7.90%
+# stat /usr/bin/ninja-reference
+Size: 262784
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8154144 | -2.64 |
+| ninja | 283736 | 261312 | -7.90 |
 
 ## De-virtualization
 
 The following applies only to C++ code.
 
-**-fstrict-vtable-pointers** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8337136` -0.46
+**-fstrict-vtable-pointers**
+```js
+# stat /usr/bin/cmake
+Size: 8337136
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 279416` -1.52%
+# stat /usr/bin/ninja-reference
+Size: 279416
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8337136 | -0.46 |
+| ninja | 283736 | 279416 | -1.52 |
 
 The following examples require _-flto_ to be passed. _-fwhole-program-vtables_ being passed without _-flto_ will cause the compiler to fail with an error message. _-fvirtual-function-elimination_ requires _-fwhole-program-vtables_ but will not cause a compiler failure, it will simply be ignored with no change to the resulting binary.
 
-**-fwhole-program-vtables** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8169040` -2.46%
+**-fwhole-program-vtables**
+```js
+# stat /usr/bin/cmake
+Size: 8169040
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262360` -7.53%
+# stat /usr/bin/ninja-reference
+Size: 262360
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8169040 | -2.46 |
+| ninja | 283736 | 262360 | -7.53 |
 
-**-fvirtual-function-elimination** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8140128` -2.81%
+**-fvirtual-function-elimination**
+```js
+# stat /usr/bin/cmake
+Size: 8140128
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 260648` -8.14%
+# stat /usr/bin/ninja-reference
+Size: 260648
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8140128 | -2.81 |
+| ninja | 283736 | 260648 | -8.14 |
 
 ***
 # Combinations
@@ -214,39 +251,63 @@ Combining the above principles can offer various methods to maximize file size r
 
 ## Code generation + link time optimization
 
-**-fdata-sections -ffunction-sections -flto -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 7851360` -6.26%
+**-fdata-sections -ffunction-sections -flto -Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
+```js
+# stat /usr/bin/cmake
+Size: 7851360
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 254488` -10.31%
+# stat /usr/bin/ninja-reference
+Size: 254488
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 7851360 | -6.26 |
+| ninja | 283736 | 254488 | -10.31 |
 
 ## Link time optimization + de-virtualization
 
-**-flto -fstrict-vtable-pointers** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8111456` -3.15%
+**-flto -fstrict-vtable-pointers**
+```js
+# stat /usr/bin/cmake
+Size: 8111456
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 257408` -9.28%
+# stat /usr/bin/ninja-reference
+Size: 257408
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8111456 | -3.15 |
+| ninja | 283736 | 257408 | -9.28 |
 
-**-flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8087888` -3.43%
+**-flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables**
+```js
+# stat /usr/bin/cmake
+Size: 8087888
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 256664` -9.54%
+# stat /usr/bin/ninja-reference
+Size: 256664
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8087888 | -3.43 |
+| ninja | 283736 | 256664 | -9.54 |
 
 In these particular cases, combining link time optimization flags with code generation flags doesn't reduce the binary size more than code generation flags.
 
 ## Code generation + Link time optimization + de-virtualization
 
-**-fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 7792240` -6.96%
+**-fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables -Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
+```js
+# stat /usr/bin/cmake
+Size: 7792240
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 250080` -11.86%
+# stat /usr/bin/ninja-reference
+Size: 250080
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 7792240 | -6.96 |
+| ninja | 283736 | 250080 | -11.86 |
 
 ***
 # In conclusion
