@@ -1,43 +1,77 @@
 This is Gentoo's default compiler settings and what the following examples will be tested against when using the LLVM profile. `dev-build/cmake` and `dev-build/ninja` are being used as test subjects for their minimal usage of developer set *FLAGS and being coded in C++ for de-virtualization testing.
 
-**-O2 -pipe -Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs** \
-&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8375264`
+**-O2 -pipe -Wl,-O1 -Wl,--as-needed -Wl,-z,pack-relative-relocs**
+```js
+# stat /usr/bin/cmake
+Size: 8375264
 
-&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736`
+# stat /usr/bin/ninja-reference
+Size: 283736
+```
 
 ## Code generation
 
 The following examples show how code generation flags can change a program's size during compile and link time.
 
-**-fdata-sections** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8375168` -0.01%
+**-fdata-sections**
+```js
+# stat /usr/bin/cmake
+Size: 8375168
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736` 0.00%
+# stat /usr/bin/ninja-reference
+Size: 283736
 
-**-ffunction-sections** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8375280` +0.01%
+```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283736` 0.00%
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8375168 | -0.01% |
+| ninja | 283736 | 283736 | 0.00% |
 
-**-Wl,--gc-sections** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8357120` -0.22%
+**-ffunction-sections**
+```js
+# stat /usr/bin/cmake
+Size: 8375280
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283344` -0.13%
+# stat /usr/bin/ninja-reference
+Size: 283736
 
-**-Wl,--icf=all** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8019008` -4.25%
+```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 263176` -7.25%
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8375280 | +0.01 |
+| ninja | 283736 | 283736 | 0.00 |
+
+**-Wl,--gc-sections**
+```js
+# stat /usr/bin/cmake
+Size: 8357120
+
+# stat /usr/bin/ninja-reference
+Size: 283344
+
+```
+
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8357120 | -0.22 |
+| ninja | 283344 | 283736 | -0.13 |
+
+**-Wl,--icf=all**
+```js
+# stat /usr/bin/cmake
+Size: 8019008
+
+# stat /usr/bin/ninja-reference
+Size: 263176
+
+```
+
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8019008 | -4.25 |
+| ninja | 283344 | 263176 | -7.25 |
 
 **-Wl,-O2** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
