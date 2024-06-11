@@ -130,26 +130,44 @@ Size: 253128
 | cmake | 8184016 | 7751248 | -7.45 |
 | ninja | 283736 | 253128 | -10.79 |
 
-**-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 7737568` -7.61%
+**-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
+```js
+# stat /usr/bin/cmake
+Size: 7737568
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 252952` -10.85%
+# stat /usr/bin/ninja-reference
+Size: 252952
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8184016 | 7737568 | -7.61 |
+| ninja | 283736 | 252952 | -10.85 |
 
-**-Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 7992912` -4.57%
+**-Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
+```js
+# stat /usr/bin/cmake
+Size: 7992912
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262576` -7.46%
+# stat /usr/bin/ninja-reference
+Size: 262576
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8184016 | 7992912 | -4.57 |
+| ninja | 283736 | 262576 | -7.46 |
 
-**-Wl,--gc-sections -Wl,--icf=all** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8006736` -4.40%
+**-Wl,--gc-sections -Wl,--icf=all**
+```js
+# stat /usr/bin/cmake
+Size: 8006736
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262784` -7.38%
+# stat /usr/bin/ninja-reference
+Size: 262784
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8184016 | 8006736 | -4.40 |
+| ninja | 283736 | 262784 | -7.38 |
 
 ## Link time optimization
 
