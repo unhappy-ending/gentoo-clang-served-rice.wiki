@@ -20,9 +20,7 @@ Size: 8375168
 
 # stat /usr/bin/ninja-reference
 Size: 283736
-
 ```
-
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
 | cmake | 8375264 | 8375168 | -0.01% |
@@ -35,9 +33,7 @@ Size: 8375280
 
 # stat /usr/bin/ninja-reference
 Size: 283736
-
 ```
-
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
 | cmake | 8375264 | 8375280 | +0.01 |
@@ -50,9 +46,7 @@ Size: 8357120
 
 # stat /usr/bin/ninja-reference
 Size: 283344
-
 ```
-
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
 | cmake | 8375264 | 8357120 | -0.22 |
@@ -65,55 +59,76 @@ Size: 8019008
 
 # stat /usr/bin/ninja-reference
 Size: 263176
-
 ```
-
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
 | cmake | 8375264 | 8019008 | -4.25 |
 | ninja | 283344 | 263176 | -7.25 |
 
-**-Wl,-O2** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8359632` -0.19%
+**-Wl,-O2**
+```js
+# stat /usr/bin/cmake
+Size: 8359632
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283464` -0.10%
+# stat /usr/bin/ninja-reference
+Size: 283464
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8019008 | -0.19 |
+| ninja | 283344 | 263176 | -0.10 |
 
-**-fdata-sections -Wl,--gc-sections** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8343072` -0.38%
+**-fdata-sections -Wl,--gc-sections**
+```js
+# stat /usr/bin/cmake
+Size: 8343072
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 283240` -0.17%
+# stat /usr/bin/ninja-reference
+Size: 283240
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8343072 | -0.38 |
+| ninja | 283344 | 283240 | -0.17 |
 
-**-ffunction-sections -Wl,--gc-sections** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8175408` -2.39%
+**-ffunction-sections -Wl,--gc-sections**
+```js
+# stat /usr/bin/cmake
+Size: 8175408
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 273920` -3.46%
+# stat /usr/bin/ninja-reference
+Size: 273920
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8375264 | 8175408 | -2.39 |
+| ninja | 283736 | 273920 | -3.46 |
 
-**-fdata-sections -ffunction-sections -Wl,--gc-sections** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 8184016` -2.28%
+**-fdata-sections -ffunction-sections -Wl,--gc-sections**
+```js
+# stat /usr/bin/cmake
+Size: 7917680
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 273768` -3.51%
+# stat /usr/bin/ninja-reference
+Size: 262760
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8184016 | 7917680 | -5.46 |
+| ninja | 283736 | 262760 | -7.39 |
 
-**-fdata-sections -ffunction-sections -Wl,--icf=all** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 7917680` -5.46%
+**-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all**
+```js
+# stat /usr/bin/cmake
+Size: 7751248
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 262760` -7.39%
-
-**-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all** \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 7751248` -7.45%
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/ninja-reference` \
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Size: 253128` -10.79%
+# stat /usr/bin/ninja-reference
+Size: 253128
+```
+| Binary | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| cmake | 8184016 | 7751248 | -7.45 |
+| ninja | 283736 | 253128 | -10.79 |
 
 **-fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2** \
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`stat /usr/bin/cmake` \
