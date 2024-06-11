@@ -296,7 +296,8 @@ In these particular cases, combining link time optimization flags with code gene
 
 ## Code generation + Link time optimization + de-virtualization
 
-**-fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables \
+**-fdata-sections -ffunction-sections -flto \
+-fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables \
 -Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
 ```js
 # stat /usr/bin/cmake
