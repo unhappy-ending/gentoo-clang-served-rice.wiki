@@ -310,6 +310,26 @@ Size: 250080
 | ninja | 283736 | 250080 | -11.86 |
 
 ***
+
+# Notable results
+
+**cmake**
+| Flag(s) | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| -Wl,--icf=all* | 8375264 | 8019008 | -4.25 |
+| -ffunction-sections -Wl,--gc-sections | 8375264 | 8175408 | -2.39 |
+| -flto -fstrict-vtable-pointers | 8375264 | 8111456 | -3.15 |
+| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | 8375264 | 7737568 | -7.61 |
+
+**ninja**
+| Flag(s) | Baseline Size | Optimized Size | Reduction % |
+|---|---|---|---|
+| -Wl,--icf=all* | 283736 | 263176 | -7.25 |
+| -ffunction-sections -Wl,--gc-sections | 283736 | 273920 | -3.46 |
+| -flto -fstrict-vtable-pointers | 283736 | 257408 | -9.28 |
+| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | 283736 | 252952 | -10.85 |
+
+***
 # In conclusion
 
 Small file size savings aren't massive gains but as the OS grows larger the reduction savings also grow. Using the measured examples supplied the average percentage is a 9% size reduction. A /usr directory that's sitting at 10gb would hover around 1gb of storage space saved compared to baseline. This is also true for programs residing in memory, the smaller the footprint the more RAM available for other needs.
