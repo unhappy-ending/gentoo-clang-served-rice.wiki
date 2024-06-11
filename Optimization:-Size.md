@@ -324,11 +324,11 @@ The following results are notable for good file size reduction.
 | -flto | -2.64 | -7.90 |
 | CGO + LTO + DVO | -6.96 | -11.86 |
 
-_-Wl,--icf=all_ is particularly notable for being a single flag with good file size reduction and is an available option when using _-fuse-ld=lld_ or _-fuse-ld=mold_. Unlike -flto, -Wl,--icf=all doesn't increase compile time to the degree that LTO does. It's also relatively safe to flip on and there is _-Wl,--icf=safe_ that's a little less aggressive for those who desire a more conservative approach to ricing.
+_-Wl,--icf=all_ is particularly notable for being a single flag with good file size reduction and is an available option when using _-fuse-ld=lld_ or _-fuse-ld=mold_. Unlike _-flto_, `-Wl,--icf=all` doesn't increase compile time to the degree that LTO does. It's also relatively safe to flip on and there is _-Wl,--icf=safe_ that's a little less aggressive for those who desire a more conservative approach to ricing.
 
--flto by itself can reduce file size fairly well but comes with the drawback of increased link time. It also doesn't always guarantee a performance increase, sometimes ending up with a performance penalty instead.
+_-flto_ by itself can reduce file size fairly well but comes with the drawback of increased link time. It also doesn't always guarantee a performance increase, sometimes ending up with a performance penalty instead. When adding _-flto_ to CGO, the file size reduction regressed compared to just CGO.
 
-The best overall option to reduce file size is using full CGO. It's available for all C and C++ code, doesn't require LTO, and isn't restricted like DVO which is C++ only.
+A good overall option to reduce file size is using full CGO. It's available for all C and C++ code, doesn't require LTO, and isn't restricted like DVO which is C++ only and relies heavily on LTO.
 
 The best theoretical option is CGO+LTO+DVO but as demonstrated with `cmake` it doesn't always produce the best results. It did produce the best file size reduction overall as demonstrated with `ninja`, proving the theoretical aspect of compiler optimization flags.
 
