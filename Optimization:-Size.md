@@ -296,7 +296,8 @@ In these particular cases, combining link time optimization flags with code gene
 
 ## Code generation + Link time optimization + de-virtualization
 
-**-fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables -Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
+**-fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables \
+-Wl,--gc-sections -Wl,--icf=all -Wl,-O2**
 ```js
 # stat /usr/bin/cmake
 Size: 7792240
@@ -314,24 +315,20 @@ Size: 250080
 # Notable results
 
 `/usr/bin/cmake`
-| Type | Flag(s) | Reduction % |
-|---|---|---|
-| CGO | -Wl,--icf=all* | -4.25 |
-| CGO | -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -7.61 |
-| LTO | -flto | -2.64 |
-| DVO | -fvirtual-function-elimination ** | -2.81 |
-| Combo | -flto -fstrict-vtable-pointers | -3.15 |
-| Combo | -fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -6.96 |
+| Flag(s) | Reduction % |
+|---|---|
+| -Wl,--icf=all* | -4.25 |
+| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -7.61 |
+| -flto | -2.64 |
+| CGO + LTO + DVO | -6.96 |
 
 `/usr/bin/ninja-reference`
 | Flag(s) | Reduction % |
 |---|---|
-| -Wl,--icf=all * | -7.25 |
+| -Wl,--icf=all | -7.25 |
 | -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2| -10.85 |
 | -flto | -7.90 |
-| -fvirtual-function-elimination ** | -8.14 |
-| -flto -fstrict-vtable-pointers | -9.28 |
-| -fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -11.86 |
+| CGO + LTO + DVO | -11.86 |
 
 1. -Wl,--icf=all is notable for being a single flag with good file size reduction
 
