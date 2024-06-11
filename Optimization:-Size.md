@@ -50,7 +50,7 @@ Size: 283344
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
 | cmake | 8375264 | 8357120 | -0.22 |
-| ninja | 283344 | 283736 | -0.13 |
+| ninja | 283736 | 283344 | -0.13 |
 
 **-Wl,--icf=all**
 ```js
@@ -63,7 +63,7 @@ Size: 263176
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
 | cmake | 8375264 | 8019008 | -4.25 |
-| ninja | 283344 | 263176 | -7.25 |
+| ninja | 283736 | 263176 | -7.25 |
 
 **-Wl,-O2**
 ```js
@@ -76,7 +76,7 @@ Size: 283464
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
 | cmake | 8375264 | 8359632 | -0.19 |
-| ninja | 283344 | 263176 | -0.10 |
+| ninja | 283736 | 283464 | -0.10 |
 
 **-fdata-sections -Wl,--gc-sections**
 ```js
@@ -89,7 +89,7 @@ Size: 283240
 | Binary | Baseline Size | Optimized Size | Reduction % |
 |---|---|---|---|
 | cmake | 8375264 | 8343072 | -0.38 |
-| ninja | 283344 | 283240 | -0.17 |
+| ninja | 283736 | 283240 | -0.17 |
 
 **-ffunction-sections -Wl,--gc-sections**
 ```js
@@ -344,4 +344,4 @@ As storage space and RAM storage increases in size but also drop in price a 10% 
 
 It's important to note that `dev-build/cmake` fails during the test phase when passing _-flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables,_ and _-Wl,--icf=all_.
 
-**_The flags tested in this page are for testing purposes only. Do not enable them since cmake is required to build and run properly, it's an integral building tool!_**
+**_The flags tested in this page are for experimental purposes only. Do not enable them system wide without testing and being a capable troubleshooter for build and runtime failures. Especially in the case of `cmake` since it's required to build and run properly. It's an integral building tool, don't mess it up!_**
