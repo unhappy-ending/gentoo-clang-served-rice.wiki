@@ -9,7 +9,7 @@ Size: 8375264
 Size: 283736
 ```
 
-## Code generation optimization
+## Code generation
 
 The following examples show how code generation flags can change a program's size during compile and link time.
 
@@ -199,7 +199,7 @@ Size: 262784
 | cmake | 8375264 | 8154144 | -2.64 |
 | ninja | 283736 | 261312 | -7.90 |
 
-## De-virtualization optimization
+## De-virtualization
 
 The following applies only to C++ code.
 
