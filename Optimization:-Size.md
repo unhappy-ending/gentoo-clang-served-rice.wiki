@@ -316,20 +316,12 @@ Size: 250080
 # Notable results
 
 `/usr/bin/cmake`
-| Flag(s) | Reduction % |
-|---|---|
-| -Wl,--icf=all* | -4.25 |
-| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -7.61 |
-| -flto | -2.64 |
-| CGO + LTO + DVO | -6.96 |
-
-`/usr/bin/ninja-reference`
-| Flag(s) | Reduction % |
-|---|---|
-| -Wl,--icf=all | -7.25 |
-| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2| -10.85 |
-| -flto | -7.90 |
-| CGO + LTO + DVO | -11.86 |
+| Flag(s) | cmake | ninja |
+|---|---|---|
+| -Wl,--icf=all* | -4.25 | -7.25 |
+| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -7.61 | -10.85 |
+| -flto | -2.64 | -7.90 |
+| CGO + LTO + DVO | -6.96 | -11.86 |
 
 1. -Wl,--icf=all is notable for being a single flag with good file size reduction
 
