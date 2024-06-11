@@ -313,21 +313,29 @@ Size: 250080
 
 # Notable results
 
-**cmake**
-| Flag(s) | Baseline Size | Optimized Size | Reduction % |
-|---|---|---|---|
-| -Wl,--icf=all* | 8375264 | 8019008 | -4.25 |
-| -ffunction-sections -Wl,--gc-sections | 8375264 | 8175408 | -2.39 |
-| -flto -fstrict-vtable-pointers | 8375264 | 8111456 | -3.15 |
-| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | 8375264 | 7737568 | -7.61 |
+`/usr/bin/cmake`
+| Type | Flag(s) | Reduction % |
+|---|---|---|
+| CGO | -Wl,--icf=all* | -4.25 |
+| CGO | -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -7.61 |
+| LTO | -flto | -2.64 |
+| DVO | -fvirtual-function-elimination ** | -2.81 |
+| Combo | -flto -fstrict-vtable-pointers | -3.15 |
+| Combo | -fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -6.96 |
 
-**ninja**
-| Flag(s) | Baseline Size | Optimized Size | Reduction % |
-|---|---|---|---|
-| -Wl,--icf=all* | 283736 | 263176 | -7.25 |
-| -ffunction-sections -Wl,--gc-sections | 283736 | 273920 | -3.46 |
-| -flto -fstrict-vtable-pointers | 283736 | 257408 | -9.28 |
-| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | 283736 | 252952 | -10.85 |
+`/usr/bin/ninja-reference`
+| Flag(s) | Reduction % |
+|---|---|
+| -Wl,--icf=all * | -7.25 |
+| -fdata-sections -ffunction-sections -Wl,--gc-sections -Wl,--icf=all -Wl,-O2| -10.85 |
+| -flto | -7.90 |
+| -fvirtual-function-elimination ** | -8.14 |
+| -flto -fstrict-vtable-pointers | -9.28 |
+| -fdata-sections -ffunction-sections -flto -fstrict-vtable-pointers -fvirtual-function-elimination -fwhole-program-vtables -Wl,--gc-sections -Wl,--icf=all -Wl,-O2 | -11.86 |
+
+1. -Wl,--icf=all is notable for being a single flag with good file size reduction
+
+2. -fvirtual-function-elimination implies -flto -fwhole-program-vtables
 
 ***
 # In conclusion
