@@ -344,4 +344,4 @@ As storage space and RAM storage increases in size but also drop in price a 10% 
 
 It's important to note that `dev-build/cmake` fails during the test phase when passing _-flto, -fforce-emit-vtables, -fvirtual-function-elimination, -fwhole-program-vtables,_ and _-Wl,--icf=all_.
 
-**_The flags tested in this page are for experimental purposes only. Do not enable them system wide without testing and being a capable troubleshooter for build and runtime failures. Especially in the case of `cmake` since it's required to build and run properly. It's an integral building tool, don't mess it up!_**
+**_The flags tested in this page are for experimental purposes only. Do not enable them system wide without testing and being a capable troubleshooter for build and runtime failures. Especially in the case of_ `cmake` _since it's required to build and run properly. It's an integral building tool, don't mess it up!_**
