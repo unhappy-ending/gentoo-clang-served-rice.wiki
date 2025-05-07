@@ -20,8 +20,6 @@ Use direct access relocations instead of GOT to reference external data symbols.
 
 Break C standards in favor of ricing. It allows the compiler to use math shortcuts at the expense of accuracy, allowing code to execute less calculations resulting in faster execution. Disable it for packages that require accurate math, such as many of the packages in the sci-libs category.
 
-Yes, `-Ofast` implies `-O3 -ffast-math`, but you get more flexibility by using `-ffast-math` since you can define it with any optimization level, such as `-O2`.
-
 ### -fforce-emit-vtables
 
 **WARNING: Clang specfic flag! Don't use it with GCC!**
